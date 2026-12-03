@@ -1,0 +1,2405 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Belajar Ekonomi | Kelas 11 SMA</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Safe bottom spacing for mobile bottom nav */
+        @media (max-width: 768px) {
+            main {
+                padding-bottom: 5.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-200 selection:text-brand-900">
+
+    <!-- ==================== HEADER / TOP NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('dashboard')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-brand-500/20">
+                    <i class="fa-solid fa-chart-line text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-lg sm:text-xl text-slate-900 leading-tight">Ruang Belajar <span class="text-brand-600">Ekonomi</span></h1>
+                    <p class="text-[11px] font-medium text-slate-500 hidden sm:block">Platform Belajar Mandiri Kelas XI SMA</p>
+                </div>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+                <button onclick="navigateTo('dashboard')" id="nav-desk-dashboard" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-house"></i> Beranda
+                </button>
+                <button onclick="navigateTo('materi')" id="nav-desk-materi" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-book-open"></i> Modul Materi
+                </button>
+                <button onclick="navigateTo('contoh')" id="nav-desk-contoh" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-calculator"></i> Contoh & Pembahasan
+                </button>
+                <button onclick="navigateTo('evaluasi')" id="nav-desk-evaluasi" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-pen-to-square"></i> Evaluasi Kuis
+                </button>
+            </nav>
+
+            <!-- Quick Progress Badge -->
+            <div class="flex items-center gap-3">
+                <div class="hidden sm:flex items-center gap-2 bg-brand-50 border border-brand-200 px-3 py-1.5 rounded-full">
+                    <i class="fa-solid fa-award text-brand-600 text-sm"></i>
+                    <span class="text-xs font-semibold text-brand-900">Progres: <span id="header-progress-text">0%</span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+        <section id="view-dashboard" class="view-section fade-in space-y-6">
+            <!-- Hero Welcome Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-700 via-indigo-700 to-violet-800 text-white p-6 sm:p-10 shadow-xl shadow-brand-900/10">
+                <div class="relative z-10 max-w-2xl space-y-4">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold tracking-wide uppercase">
+                        <i class="fa-solid fa-graduation-cap"></i> Kurikulum Merdeka • Ekonomi Kelas XI
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-extrabold leading-tight">
+                        Kuasai Konsep Ekonomi dengan Mudah & Interaktif!
+                    </h2>
+                    <p class="text-brand-100 text-sm sm:text-base leading-relaxed">
+                        Pelajari materi Badan Usaha, Koperasi, Manajemen, Pendapatan Nasional, hingga Ketenagakerjaan secara mandiri. Dilengkapi simulasi hitungan bertahap dan bank soal acak otomatis.
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <button onclick="navigateTo('materi')" class="px-5 py-3 rounded-xl bg-white text-brand-700 font-bold text-sm shadow-md hover:bg-brand-50 transition flex items-center gap-2">
+                            <i class="fa-solid fa-book-open"></i> Mulai Belajar Materi
+                        </button>
+                        <button onclick="navigateTo('evaluasi')" class="px-5 py-3 rounded-xl bg-brand-600/60 hover:bg-brand-600 border border-white/30 text-white font-bold text-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-bolt"></i> Latihan Soal Sekarang
+                        </button>
+                    </div>
+                </div>
+                <!-- Decorative Shapes -->
+                <div class="hidden lg:block absolute -right-10 -bottom-16 opacity-15 pointer-events-none">
+                    <i class="fa-solid fa-coins text-[240px]"></i>
+                </div>
+            </div>
+
+            <!-- Statistik Progres Belajar -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-book-bookmark"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-medium text-slate-500">Materi Selesai</p>
+                        <p class="text-2xl font-display font-bold text-slate-800"><span id="stat-modul-done">0</span> <span class="text-sm font-normal text-slate-400">/ 5 Modul</span></p>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-600 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-medium text-slate-500">Skor Evaluasi Tertinggi</p>
+                        <p class="text-2xl font-display font-bold text-slate-800" id="stat-high-score">-</p>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-medium text-slate-500">Sesi Kuis Dikerjakan</p>
+                        <p class="text-2xl font-display font-bold text-slate-800"><span id="stat-quiz-count">0</span> <span class="text-sm font-normal text-slate-400">Sesi</span></p>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-medium text-slate-500">Soal Perlu Diulang</p>
+                        <p class="text-2xl font-display font-bold text-slate-800"><span id="stat-wrong-bank">0</span> <span class="text-sm font-normal text-slate-400">Soal</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid: Daftar Modul & Riwayat Nilai -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Daftar 5 Modul -->
+                <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-display font-bold text-lg text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-layer-group text-brand-600"></i> Peta Belajar 5 Modul Utama
+                        </h3>
+                        <span class="text-xs text-slate-500">Klik modul untuk membaca</span>
+                    </div>
+                    <div id="dashboard-module-list" class="space-y-3">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Riwayat Hasil Kuis & Pengaturan Progres -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display font-bold text-lg text-slate-800 flex items-center gap-2">
+                                <i class="fa-solid fa-clock-rotate-left text-indigo-600"></i> Riwayat Nilai
+                            </h3>
+                        </div>
+                        <div id="dashboard-history-list" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs text-slate-400"><i class="fa-solid fa-hard-drive mr-1"></i> Tersimpan di perangkat</span>
+                        <button onclick="openResetModal()" class="text-xs font-semibold text-rose-600 hover:text-rose-700 hover:bg-rose-50 px-3 py-1.5 rounded-lg transition">
+                            <i class="fa-solid fa-trash-can mr-1"></i> Reset Progres
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: MODUL MATERI ==================== -->
+        <section id="view-materi" class="view-section hidden fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Sidebar Daftar Bab -->
+                <aside class="lg:col-span-4 xl:col-span-3 space-y-3">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm sticky top-20">
+                        <h3 class="font-display font-bold text-sm uppercase tracking-wider text-slate-400 mb-3 px-2">Daftar Modul Ekonomi</h3>
+                        <div id="materi-sidebar-list" class="space-y-1.5">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Konten Materi Utama -->
+                <div class="lg:col-span-8 xl:col-span-9">
+                    <div id="materi-content-container" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 3: CONTOH SOAL & PEMBAHASAN BERTAHAP ==================== -->
+        <section id="view-contoh" class="view-section hidden fade-in space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-2">BEDAH SOAL HOTS & HITUNGAN</span>
+                        <h2 class="font-display text-2xl font-bold text-slate-900">Contoh Soal & Pembahasan Bertahap</h2>
+                        <p class="text-sm text-slate-600 mt-1">Pelajari alur berpikir dan rumus langkah demi langkah (Diketahui → Rumus → Hitung/Analisis → Kesimpulan).</p>
+                    </div>
+                    <!-- Filter Topik Contoh Soal -->
+                    <div class="flex items-center gap-2">
+                        <label for="filter-contoh-topik" class="text-xs font-semibold text-slate-500">Filter Bab:</label>
+                        <select id="filter-contoh-topik" onchange="renderContohSoal()" class="bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-xl px-3 py-2 font-medium focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                            <option value="all">Semua Bab (10 Soal)</option>
+                            <option value="1">Bab 1: Badan Usaha</option>
+                            <option value="2">Bab 2: Koperasi & SHU</option>
+                            <option value="3">Bab 3: Manajemen</option>
+                            <option value="4">Bab 4: Pendapatan Nasional</option>
+                            <option value="5">Bab 5: Ketenagakerjaan & Upah</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="contoh-soal-list" class="space-y-5">
+                <!-- Rendered via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 4: EVALUASI & BANK SOAL ==================== -->
+        <section id="view-evaluasi" class="view-section hidden fade-in">
+            
+            <!-- SUB-VIEW 4A: PENGATURAN KUIS (SETUP) -->
+            <div id="quiz-setup-panel" class="max-w-3xl mx-auto space-y-6">
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                    <div class="text-center max-w-xl mx-auto mb-8">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-100 text-brand-600 flex items-center justify-center text-2xl mx-auto mb-3">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">Simulasi Evaluasi Mandiri</h2>
+                        <p class="text-sm text-slate-600 mt-2">
+                            Urutan soal dan pilihan jawaban (A, B, C, D) diacak otomatis setiap kali kamu memulai sesi baru.
+                        </p>
+                    </div>
+
+                    <!-- Banner Ulangi Soal yang Salah (Jika ada) -->
+                    <div id="retry-wrong-banner" class="hidden mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-fire"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-amber-900">Ada <span id="retry-wrong-count">0</span> Soal yang Masih Salah!</h4>
+                                <p class="text-xs text-amber-700 mt-0.5">Latih kembali soal-soal yang sebelumnya keliru untuk memperdalam pemahamanmu.</p>
+                            </div>
+                        </div>
+                        <button onclick="startWrongQuestionsQuiz()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-sm transition shrink-0">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Ulangi Soal Salah
+                        </button>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Pilih Jumlah Soal -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-800 mb-3">1. Pilih Jumlah Soal Evaluasi:</label>
+                            <div class="grid grid-cols-3 gap-3">
+                                <button type="button" onclick="selectQuizCount(10)" id="btn-count-10" class="quiz-count-btn p-4 rounded-2xl border-2 border-brand-600 bg-brand-50 text-brand-900 text-center transition">
+                                    <span class="block font-display text-2xl font-extrabold">10</span>
+                                    <span class="text-xs font-medium text-brand-700">Soal (Cepat)</span>
+                                </button>
+                                <button type="button" onclick="selectQuizCount(20)" id="btn-count-20" class="quiz-count-btn p-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:border-brand-300 text-center transition">
+                                    <span class="block font-display text-2xl font-extrabold">20</span>
+                                    <span class="text-xs font-medium text-slate-500">Soal (Standar)</span>
+                                </button>
+                                <button type="button" onclick="selectQuizCount(30)" id="btn-count-30" class="quiz-count-btn p-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:border-brand-300 text-center transition">
+                                    <span class="block font-display text-2xl font-extrabold">30</span>
+                                    <span class="text-xs font-medium text-slate-500">Soal (Lengkap)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Pilih Cakupan Materi -->
+                        <div>
+                            <label for="quiz-topic-select" class="block text-sm font-bold text-slate-800 mb-2">2. Pilih Cakupan Materi:</label>
+                            <select id="quiz-topic-select" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-xl p-3.5 font-medium focus:ring-2 focus:ring-brand-500 outline-none">
+                                <option value="all">Semua Materi Kelas 11 (Bank Soal 36 Nomor)</option>
+                                <option value="1">Modul 1: Badan Usaha (BUMN, BUMD, BUMS)</option>
+                                <option value="2">Modul 2: Koperasi & Perhitungan SHU</option>
+                                <option value="3">Modul 3: Manajemen (POAC, 6M, Bidang)</option>
+                                <option value="4">Modul 4: Pendapatan Nasional & Kesenjangan</option>
+                                <option value="5">Modul 5: Ketenagakerjaan & Sistem Upah</option>
+                            </select>
+                            <p class="text-xs text-slate-500 mt-1.5" id="topic-note-text">
+                                <i class="fa-solid fa-circle-info text-brand-500 mr-1"></i> Jika memilih per modul dengan jumlah soal melebihi stok bab, sistem akan menyesuaikan otomatis.
+                            </p>
+                        </div>
+
+                        <!-- Tombol Mulai -->
+                        <div class="pt-2">
+                            <button onclick="startQuiz()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white font-display font-bold text-base shadow-lg shadow-brand-500/25 transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-play"></i> Mulai Kerjakan Evaluasi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-VIEW 4B: PENGERJAAN KUIS AKTIF -->
+            <div id="quiz-active-panel" class="hidden space-y-5">
+                <!-- Top Bar Kuis: Progress, Timer, Submit -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <span id="quiz-mode-badge" class="px-3 py-1 rounded-lg bg-brand-100 text-brand-700 text-xs font-bold">Mode Evaluasi</span>
+                        <span class="text-sm font-semibold text-slate-700">Soal <span id="quiz-current-num" class="text-brand-600 font-bold">1</span> dari <span id="quiz-total-num">10</span></span>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl text-sm font-mono font-bold text-slate-700">
+                            <i class="fa-regular fa-clock text-brand-600"></i>
+                            <span id="quiz-timer">00:00</span>
+                        </div>
+                        <button onclick="confirmFinishQuiz()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+                            <i class="fa-solid fa-paper-plane mr-1"></i> Selesai & Nilai
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                    <div id="quiz-progress-bar" class="bg-brand-600 h-2 rounded-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Area Soal & Pilihan -->
+                    <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm flex flex-col justify-between min-h-[380px]">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span id="question-topic-tag" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-600">Topik</span>
+                                <span id="question-status-tag" class="text-xs font-medium text-slate-400">Belum dijawab</span>
+                            </div>
+
+                            <!-- Teks Pertanyaan -->
+                            <div id="question-text" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-6">
+                                <!-- Question text -->
+                            </div>
+
+                            <!-- Pilihan Jawaban A, B, C, D -->
+                            <div id="options-container" class="space-y-3">
+                                <!-- Options rendered via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Navigasi Prev / Next -->
+                        <div class="flex items-center justify-between pt-6 mt-6 border-t border-slate-100">
+                            <button onclick="prevQuestion()" id="btn-prev-q" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-2">
+                                <i class="fa-solid fa-arrow-left"></i> Sebelumnya
+                            </button>
+                            <button onclick="nextQuestion()" id="btn-next-q" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition flex items-center gap-2">
+                                Selanjutnya <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Panel Navigasi Nomor Soal -->
+                    <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm h-fit">
+                        <h4 class="font-display font-bold text-sm text-slate-800 mb-3">Navigasi Nomor Soal</h4>
+                        <div id="question-nav-grid" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 mb-4">
+                            <!-- Grid buttons via JS -->
+                        </div>
+                        <div class="flex items-center gap-4 text-xs text-slate-500 pt-3 border-t border-slate-100">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-3 h-3 rounded bg-brand-600 inline-block"></span> Terjawab
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Kosong
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-VIEW 4C: HASIL EVALUASI & PEMBAHASAN -->
+            <div id="quiz-result-panel" class="hidden space-y-6">
+                <!-- Kartu Skor Utama -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm text-center relative overflow-hidden">
+                    <div class="max-w-xl mx-auto space-y-4">
+                        <span id="result-badge" class="inline-block px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-700">
+                            Sangat Memuaskan!
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">Hasil Evaluasi Belajar</h2>
+                        
+                        <!-- Lingkaran Nilai -->
+                        <div class="py-2">
+                            <div class="inline-flex flex-col items-center justify-center w-32 h-32 rounded-full bg-gradient-to-br from-brand-600 to-indigo-700 text-white shadow-xl shadow-brand-500/30">
+                                <span class="text-xs uppercase font-semibold opacity-85">Nilai Akhir</span>
+                                <span id="result-score" class="font-display text-4xl font-extrabold">100</span>
+                            </div>
+                        </div>
+
+                        <!-- Ringkasan Benar / Salah / Waktu -->
+                        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto pt-2">
+                            <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-100">
+                                <p class="text-xs text-emerald-600 font-semibold">Benar</p>
+                                <p id="result-correct" class="font-display text-xl font-bold text-emerald-800">0</p>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-rose-50 border border-rose-100">
+                                <p class="text-xs text-rose-600 font-semibold">Salah</p>
+                                <p id="result-wrong" class="font-display text-xl font-bold text-rose-800">0</p>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                                <p class="text-xs text-slate-500 font-semibold">Waktu</p>
+                                <p id="result-time" class="font-display text-xl font-bold text-slate-800">00:00</p>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Aksi Pasca Evaluasi -->
+                        <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
+                            <button id="btn-retry-session-wrong" onclick="retryCurrentSessionWrong()" class="hidden px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
+                                <i class="fa-solid fa-rotate-right"></i> Ulangi Soal yang Salah (<span id="session-wrong-count">0</span>)
+                            </button>
+                            <button onclick="resetToQuizSetup()" class="px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
+                                <i class="fa-solid fa-plus"></i> Buat Sesi Kuis Baru
+                            </button>
+                            <button onclick="navigateTo('dashboard')" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+                                Ke Beranda
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pembahasan Lengkap Semua Soal -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-slate-900">Kunci Jawaban & Pembahasan Lengkap</h3>
+                            <p class="text-xs text-slate-500">Pelajari analisis setiap nomor untuk memperkuat pemahamanmu.</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="filterResultReview('all')" id="rev-filter-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white">Semua</button>
+                            <button onclick="filterResultReview('wrong')" id="rev-filter-wrong" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Hanya yang Salah</button>
+                        </div>
+                    </div>
+
+                    <div id="result-review-list" class="space-y-4">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 flex justify-around items-center h-16 px-2 shadow-lg">
+        <button onclick="navigateTo('dashboard')" id="nav-mob-dashboard" class="mob-nav-btn flex flex-col items-center justify-center w-full h-full text-slate-500">
+            <i class="fa-solid fa-house text-lg mb-0.5"></i>
+            <span class="text-[10px] font-semibold">Beranda</span>
+        </button>
+        <button onclick="navigateTo('materi')" id="nav-mob-materi" class="mob-nav-btn flex flex-col items-center justify-center w-full h-full text-slate-500">
+            <i class="fa-solid fa-book-open text-lg mb-0.5"></i>
+            <span class="text-[10px] font-semibold">Materi</span>
+        </button>
+        <button onclick="navigateTo('contoh')" id="nav-mob-contoh" class="mob-nav-btn flex flex-col items-center justify-center w-full h-full text-slate-500">
+            <i class="fa-solid fa-calculator text-lg mb-0.5"></i>
+            <span class="text-[10px] font-semibold">Contoh</span>
+        </button>
+        <button onclick="navigateTo('evaluasi')" id="nav-mob-evaluasi" class="mob-nav-btn flex flex-col items-center justify-center w-full h-full text-slate-500">
+            <i class="fa-solid fa-pen-to-square text-lg mb-0.5"></i>
+            <span class="text-[10px] font-semibold">Evaluasi</span>
+        </button>
+    </nav>
+
+    <!-- ==================== CUSTOM MODAL DIALOG (NO ALERT/CONFIRM) ==================== -->
+    <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 fade-in">
+            <div class="flex items-center gap-3 mb-3">
+                <div id="modal-icon-box" class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg shrink-0">
+                    <i id="modal-icon" class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <h3 id="modal-title" class="font-display font-bold text-lg text-slate-900">Konfirmasi</h3>
+            </div>
+            <p id="modal-message" class="text-sm text-slate-600 leading-relaxed mb-6">Apakah Anda yakin?</p>
+            <div class="flex justify-end gap-2.5">
+                <button id="modal-btn-cancel" onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+                    Batal
+                </button>
+                <button id="modal-btn-confirm" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition">
+                    Ya, Lanjutkan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-box" class="fixed bottom-20 md:bottom-6 right-4 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 text-sm font-medium">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toast-text">Progres disimpan!</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        /* =====================================================================
+           1. DATA MODUL MATERI LENGKAP (5 BAB EKONOMI KELAS 11)
+           ===================================================================== */
+        const MODULES_DATA = [
+            {
+                id: 1,
+                shortTitle: "Modul 1: Badan Usaha",
+                title: "Badan Usaha dalam Perekonomian",
+                subtitle: "Konsep Badan Usaha vs Perusahaan, BUMN, BUMD, dan BUMS",
+                icon: "fa-building",
+                color: "indigo",
+                content: `
+                    <div class="space-y-6 text-slate-700 leading-relaxed">
+                        <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-100">
+                            <h4 class="font-display font-bold text-indigo-900 mb-1">A. Perbedaan Badan Usaha dan Perusahaan</h4>
+                            <p class="text-sm text-indigo-950">Sering dianggap sama, padahal keduanya memiliki fungsi berbeda dalam kegiatan ekonomi:</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
+                                <div class="bg-white p-3.5 rounded-xl border border-indigo-100">
+                                    <span class="text-xs font-bold uppercase text-indigo-600">Badan Usaha</span>
+                                    <p class="text-sm mt-1">Kesatuan <strong>yuridis (hukum) dan ekonomis</strong> yang menggunakan modal dan tenaga kerja untuk mencari keuntungan atau melayani masyarakat. Contoh: PT Pertamina (Persero), Perum Bulog.</p>
+                                </div>
+                                <div class="bg-white p-3.5 rounded-xl border border-indigo-100">
+                                    <span class="text-xs font-bold uppercase text-emerald-600">Perusahaan</span>
+                                    <p class="text-sm mt-1">Kesatuan <strong>teknis produksi</strong> yang merupakan tempat berlangsungnya proses produksi barang dan jasa (alat bagi badan usaha). Contoh: Kilang minyak Cilacap, pabrik semen.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">B. Badan Usaha Milik Negara (BUMN)</h4>
+                            <p class="text-sm mb-3">Berdasarkan UU No. 19 Tahun 2003, BUMN adalah badan usaha yang seluruh atau sebagian besar modalnya dimiliki oleh negara melalui penyertaan secara langsung yang berasal dari kekayaan negara yang dipisahkan. BUMN terbagi menjadi dua bentuk utama:</p>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm text-left border-collapse rounded-xl overflow-hidden border border-slate-200">
+                                    <thead class="bg-slate-100 text-slate-800 font-bold">
+                                        <tr>
+                                            <th class="p-3 border-b">Aspek Pembeda</th>
+                                            <th class="p-3 border-b">Perum (Perusahaan Umum)</th>
+                                            <th class="p-3 border-b">Persero (Perusahaan Perseroan)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-200 bg-white">
+                                        <tr>
+                                            <td class="p-3 font-semibold">Tujuan Utama</td>
+                                            <td class="p-3">Kemanfaatan umum (pelayanan publik) sekaligus memupuk keuntungan.</td>
+                                            <td class="p-3">Mengejar keuntungan (<em>profit oriented</em>) & menyediakan barang/jasa bermutu tinggi.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-semibold">Kepemilikan Modal</td>
+                                            <td class="p-3">100% dimiliki negara dan tidak terbagi atas saham.</td>
+                                            <td class="p-3">Terbagi atas saham; minimal 51% saham dimiliki negara.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-semibold">Status Pegawai</td>
+                                            <td class="p-3">Pegawai BUMN (diatur peraturan tersendiri).</td>
+                                            <td class="p-3">Pegawai swasta (tunduk pada UU Ketenagakerjaan).</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-semibold">Contoh</td>
+                                            <td class="p-3">Perum Bulog, Perum Damri, Perum Peruri.</td>
+                                            <td class="p-3">PT PLN (Persero), PT KAI (Persero), PT Telkom Indonesia Tbk.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">C. Badan Usaha Milik Daerah (BUMD)</h4>
+                            <p class="text-sm">BUMD adalah badan usaha yang seluruh atau sebagian besar modalnya dimiliki oleh Pemerintah Daerah (Provinsi/Kabupaten/Kota). Perannya adalah mendorong pembangunan ekonomi daerah, menyediakan layanan publik daerah, serta menjadi salah satu sumber Pendapatan Asli Daerah (PAD). Contoh: Bank BPD (Bank Jateng, Bank DKI), PDAM (Perusahaan Daerah Air Minum), Transjakarta.</p>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">D. Badan Usaha Milik Swasta (BUMS)</h4>
+                            <p class="text-sm mb-3">BUMS didirikan dan dimodali oleh pihak swasta dengan tujuan utama memperoleh laba optimal. Bentuk-bentuk BUMS meliputi:</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                                    <h5 class="font-bold text-slate-900">1. Perusahaan Perseorangan (PO)</h5>
+                                    <p class="text-xs mt-1">Dimiliki dan dikelola satu orang. Kelebihan: keputusan cepat, laba dinikmati sendiri. Kelemahan: modal terbatas, <strong>tanggung jawab tidak terbatas</strong> hingga harta pribadi.</p>
+                                </div>
+                                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                                    <h5 class="font-bold text-slate-900">2. Firma (Fa)</h5>
+                                    <p class="text-xs mt-1">Persekutuan dua orang atau lebih dengan nama bersama. Semua sekutu aktif mengelola dan memiliki <strong>tanggung jawab renteng (tidak terbatas)</strong> atas utang perusahaan.</p>
+                                </div>
+                                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                                    <h5 class="font-bold text-slate-900">3. Persekutuan Komanditer (CV)</h5>
+                                    <p class="text-xs mt-1">Memiliki dua jenis sekutu: <strong>Sekutu Aktif (Komplementer)</strong> yang menjalankan usaha & bertanggung jawab penuh, serta <strong>Sekutu Pasif (Komanditer)</strong> yang hanya menyetor modal & bertanggung jawab sebatas modal.</p>
+                                </div>
+                                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                                    <h5 class="font-bold text-slate-900">4. Perseroan Terbatas (PT)</h5>
+                                    <p class="text-xs mt-1">Badan hukum yang modalnya terbagi atas saham. <strong>Tanggung jawab pemilik terbatas</strong> pada jumlah saham yang dimiliki. Kekuasaan tertinggi ada pada RUPS (Rapat Umum Pemegang Saham).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 2,
+                shortTitle: "Modul 2: Koperasi",
+                title: "Koperasi dalam Perekonomian Indonesia",
+                subtitle: "Landasan, Asas, Prinsip, Perangkat Organisasi, dan Perhitungan SHU",
+                icon: "fa-handshake",
+                color: "emerald",
+                content: `
+                    <div class="space-y-6 text-slate-700 leading-relaxed">
+                        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100">
+                            <h4 class="font-display font-bold text-emerald-900 mb-1">A. Pengertian, Landasan, dan Asas Koperasi</h4>
+                            <p class="text-sm text-emerald-950">Menurut <strong>UU No. 25 Tahun 1992</strong>, Koperasi adalah badan usaha yang beranggotakan orang-seorang atau badan hukum koperasi dengan melandaskan kegiatannya berdasarkan prinsip koperasi sekaligus sebagai gerakan ekonomi rakyat yang berdasar atas <strong>asas kekeluargaan</strong>.</p>
+                            <ul class="list-disc list-inside text-sm mt-2 space-y-1 text-emerald-900">
+                                <li><strong>Landasan Idiil:</strong> Pancasila</li>
+                                <li><strong>Landasan Struktural:</strong> UUD 1945 Pasal 33 Ayat (1)</li>
+                                <li><strong>Landasan Mental:</strong> Setia kawan dan kesadaran berpribadi</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">B. Prinsip-Prinsip Koperasi</h4>
+                            <ol class="list-decimal list-inside text-sm space-y-1.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                <li>Keanggotaan bersifat <strong>sukarela dan terbuka</strong>.</li>
+                                <li>Pengelolaan dilakukan secara <strong>demokratis</strong> (<em>one man one vote</em>).</li>
+                                <li>Pembagian <strong>Sisa Hasil Usaha (SHU) dilakukan secara adil sebanding dengan besarnya jasa usaha</strong> masing-masing anggota.</li>
+                                <li>Pemberian balas jasa yang terbatas terhadap modal.</li>
+                                <li>Kemandirian (swadaya, otonom, dan independen).</li>
+                                <li>Pendidikan perkoperasian dan kerja sama antarkoperasi.</li>
+                            </ol>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-xl border border-slate-200 bg-white">
+                                <h4 class="font-display font-bold text-base text-slate-900 mb-2">C. Perangkat Organisasi Koperasi</h4>
+                                <ul class="text-sm space-y-2">
+                                    <li><span class="font-bold text-brand-600">1. Rapat Anggota:</span> Pemegang kekuasaan tertinggi dalam koperasi.</li>
+                                    <li><span class="font-bold text-brand-600">2. Pengurus:</span> Pelaksana kebijakan rapat anggota dan pengelola usaha koperasi.</li>
+                                    <li><span class="font-bold text-brand-600">3. Pengawas:</span> Bertugas mengawasi pelaksanaan kebijakan pengurus dan memeriksa laporan keuangan.</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 rounded-xl border border-slate-200 bg-white">
+                                <h4 class="font-display font-bold text-base text-slate-900 mb-2">D. Sumber Permodalan Koperasi</h4>
+                                <ul class="text-sm space-y-2">
+                                    <li><span class="font-bold text-emerald-600">Modal Sendiri:</span> Simpanan Pokok (dibayar sekali saat masuk), Simpanan Wajib (dibayar rutin tiap bulan), Dana Cadangan, dan Hibah.</li>
+                                    <li><span class="font-bold text-amber-600">Modal Pinjaman:</span> Berasal dari anggota, koperasi lain, bank/lembaga keuangan, penerbitan obligasi.</li>
+                                    <li><em>Catatan:</em> Simpanan Sukarela termasuk utang jangka pendek koperasi kepada anggota.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-slate-900 text-white space-y-3">
+                            <h4 class="font-display font-bold text-lg text-amber-400 flex items-center gap-2">
+                                <i class="fa-solid fa-square-root-variable"></i> E. Rumus Menghitung Sisa Hasil Usaha (SHU) Anggota
+                            </h4>
+                            <p class="text-xs text-slate-300">SHU adalah pendapatan koperasi yang diperoleh dalam satu tahun buku dikurangi biaya, penyusutan, dan kewajiban lainnya termasuk pajak.</p>
+                            <div class="bg-slate-800 p-4 rounded-xl font-mono text-xs sm:text-sm space-y-2 border border-slate-700">
+                                <p class="text-emerald-300 font-bold">SHU Anggota = Jasa Modal (JM) + Jasa Usaha/Anggota (JA)</p>
+                                <hr class="border-slate-700">
+                                <p>1. <span class="text-amber-300">Jasa Modal (JM)</span> = (Simpanan Anggota / Total Simpanan Koperasi) × % Bagian Jasa Modal × Total SHU</p>
+                                <p>2. <span class="text-sky-300">Jasa Usaha/Anggota (JA)</span> = (Transaksi Anggota / Total Transaksi Koperasi) × % Bagian Jasa Usaha × Total SHU</p>
+                            </div>
+                            <p class="text-xs text-slate-400">*Catatan: Simpanan yang dihitung dalam modal koperasi hanyalah <strong>Simpanan Pokok + Simpanan Wajib</strong> (Simpanan sukarela tidak ikut dihitung).</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 3,
+                shortTitle: "Modul 3: Manajemen",
+                title: "Konsep Dasar Manajemen",
+                subtitle: "Unsur 6M, Tingkatan Manajemen, Fungsi POAC, dan Bidang-Bidang Manajemen",
+                icon: "fa-sitemap",
+                color: "amber",
+                content: `
+                    <div class="space-y-6 text-slate-700 leading-relaxed">
+                        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-100">
+                            <h4 class="font-display font-bold text-amber-900 mb-1">A. Pengertian Manajemen</h4>
+                            <p class="text-sm text-amber-950">Menurut <strong>George R. Terry</strong>, manajemen adalah proses khas yang terdiri atas tindakan-tindakan perencanaan, pengorganisasian, penggerakan, dan pengendalian yang dilakukan untuk menentukan serta mencapai sasaran melalui pemanfaatan sumber daya manusia dan sumber daya lainnya.</p>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">B. Unsur-Unsur Manajemen (6M)</h4>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
+                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-brand-600">1. Man (Manusia):</strong> Unsur terpenting penggerak aktivitas.</div>
+                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-brand-600">2. Money (Uang):</strong> Alat tukar dan pembiayaan operasional.</div>
+                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-brand-600">3. Materials (Bahan):</strong> Bahan baku dan bahan pembantu produksi.</div>
+                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-brand-600">4. Machines (Mesin):</strong> Peralatan teknologi peningkat efisiensi.</div>
+                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-brand-600">5. Methods (Metode):</strong> Tata cara kerja (SOP) yang efektif.</div>
+                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-brand-600">6. Market (Pasar):</strong> Tempat menyalurkan hasil produksi.</div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">C. Tingkatan Manajemen (Management Levels)</h4>
+                            <div class="space-y-2.5 text-sm">
+                                <div class="p-3.5 rounded-xl border-l-4 border-rose-500 bg-rose-50/50">
+                                    <span class="font-bold text-rose-900">1. Manajemen Puncak (Top Management):</span> Menetapkan kebijakan strategis jangka panjang. Contoh: Direktur Utama (CEO), Presiden Direktur, Dewan Direksi. Lebih dominan membutuhkan <em>Conceptual Skill</em>.
+                                </div>
+                                <div class="p-3.5 rounded-xl border-l-4 border-amber-500 bg-amber-50/50">
+                                    <span class="font-bold text-amber-900">2. Manajemen Menengah (Middle Management):</span> Menjembatani kebijakan manajemen puncak ke tingkat bawah. Contoh: Manajer Pemasaran, Kepala Bagian, Kepala Cabang. Dominan <em>Human/Interpersonal Skill</em>.
+                                </div>
+                                <div class="p-3.5 rounded-xl border-l-4 border-emerald-500 bg-emerald-50/50">
+                                    <span class="font-bold text-emerald-900">3. Manajemen Lini Pertama (Lower/Supervisory Management):</span> Mengawasi langsung pekerja operasional harian. Contoh: Supervisor, Mandor, Kepala Regu. Dominan <em>Technical Skill</em>.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">D. Fungsi-Fungsi Manajemen (POAC - George R. Terry)</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                                <div class="p-4 rounded-xl border border-slate-200 bg-white">
+                                    <span class="inline-block px-2 py-0.5 rounded bg-brand-100 text-brand-700 font-bold text-xs mb-1">P - Planning (Perencanaan)</span>
+                                    <p class="text-xs text-slate-600">Menentukan tujuan, strategi, dan langkah kerja (membuat rumusan 5W + 1H) sebelum bertindak.</p>
+                                </div>
+                                <div class="p-4 rounded-xl border border-slate-200 bg-white">
+                                    <span class="inline-block px-2 py-0.5 rounded bg-brand-100 text-brand-700 font-bold text-xs mb-1">O - Organizing (Pengorganisasian)</span>
+                                    <p class="text-xs text-slate-600">Membagi tugas, wewenang, dan tanggung jawab ke dalam struktur organisasi (<em>the right man in the right place</em>).</p>
+                                </div>
+                                <div class="p-4 rounded-xl border border-slate-200 bg-white">
+                                    <span class="inline-block px-2 py-0.5 rounded bg-brand-100 text-brand-700 font-bold text-xs mb-1">A - Actuating (Penggerakan)</span>
+                                    <p class="text-xs text-slate-600">Menggerakkan, memotivasi, dan membimbing karyawan agar bekerja sesuai rencana.</p>
+                                </div>
+                                <div class="p-4 rounded-xl border border-slate-200 bg-white">
+                                    <span class="inline-block px-2 py-0.5 rounded bg-brand-100 text-brand-700 font-bold text-xs mb-1">C - Controlling (Pengendalian)</span>
+                                    <p class="text-xs text-slate-600">Mengawasi, mengevaluasi kinerja, dan melakukan tindakan koreksi jika terjadi penyimpangan.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">E. Bidang-Bidang Manajemen</h4>
+                            <ul class="text-sm space-y-1.5 list-disc list-inside bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                <li><strong>Manajemen Produksi:</strong> Mengatur proses transformasi input menjadi output (tata letak pabrik, kualitas produk/QC).</li>
+                                <li><strong>Manajemen Pemasaran:</strong> Mengatur distribusi produk ke konsumen melalui bauran pemasaran <strong>4P</strong> (<em>Product, Price, Place, Promotion</em>).</li>
+                                <li><strong>Manajemen Keuangan:</strong> Mengatur perolehan dana (sumber modal) dan penggunaan dana secara efisien.</li>
+                                <li><strong>Manajemen SDM (Personalia):</strong> Mengatur rekrutmen, pelatihan, mutasi, promosi, dan kompensasi karyawan.</li>
+                                <li><strong>Manajemen Administrasi/Perkantoran:</strong> Mengatur pengumpulan, pencatatan, dan pengarsipan data informasi perusahaan.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 4,
+                shortTitle: "Modul 4: Pendapatan Nasional",
+                title: "Pendapatan Nasional & Kesenjangan Ekonomi",
+                subtitle: "Komponen GDP–DI, 3 Metode Perhitungan, Pendapatan Per Kapita, dan Koefisien Gini",
+                icon: "fa-chart-pie",
+                color: "violet",
+                content: `
+                    <div class="space-y-6 text-slate-700 leading-relaxed">
+                        <div class="p-4 rounded-2xl bg-violet-50 border border-violet-100">
+                            <h4 class="font-display font-bold text-violet-900 mb-1">A. Konsep & Manfaat Pendapatan Nasional</h4>
+                            <p class="text-sm text-violet-950">Pendapatan nasional adalah nilai seluruh barang dan jasa akhir yang dihasilkan oleh masyarakat suatu negara dalam periode satu tahun. Manfaatnya antara lain mengukur laju pertumbuhan ekonomi, membandingkan kemakmuran antarnegara, dan dasar perumusan kebijakan pemerintah.</p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-slate-900 text-white space-y-2.5">
+                            <h4 class="font-display font-bold text-base text-amber-400">B. Urutan Konsep & Rumus Pendapatan Nasional</h4>
+                            <div class="font-mono text-xs sm:text-sm space-y-2 bg-slate-800 p-4 rounded-xl border border-slate-700">
+                                <p>1. <strong class="text-sky-300">GDP / PDB</strong> = Produksi WNI di dalam negeri + Produksi WNA di dalam negeri (berbasis wilayah).</p>
+                                <p>2. <strong class="text-sky-300">GNP / PNB</strong> = GDP + Pendapatan Neto Luar Negeri (Faktor WNI di LN − WNA di DN).</p>
+                                <p>3. <strong class="text-emerald-300">NNP</strong> = GNP − Penyusutan (Depresiasi) & Penggantian barang modal.</p>
+                                <p>4. <strong class="text-emerald-300">NNI</strong> = NNP − Pajak Tidak Langsung + Subsidi.</p>
+                                <p>5. <strong class="text-amber-300">PI (Personal Income)</strong> = (NNI + Transfer Payment) − (Laba Ditahan + Iuran Asuransi + Iuran Jaminan Sosial + Pajak Perseroan).</p>
+                                <p>6. <strong class="text-rose-300">DI (Disposable Income)</strong> = PI − Pajak Langsung (PPh).</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">C. Tiga Metode Perhitungan Pendapatan Nasional</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+                                <div class="p-4 rounded-xl border border-slate-200 bg-white">
+                                    <h5 class="font-bold text-brand-700 mb-1">1. Pendekatan Produksi</h5>
+                                    <p class="text-xs text-slate-600 mb-2">Menjumlahkan nilai tambah (<em>value added</em>) seluruh sektor ekonomi.</p>
+                                    <code class="block bg-slate-100 p-2 rounded text-xs font-bold text-slate-800">Y = (P₁×Q₁) + (P₂×Q₂) + ...</code>
+                                </div>
+                                <div class="p-4 rounded-xl border border-slate-200 bg-white">
+                                    <h5 class="font-bold text-emerald-700 mb-1">2. Pendekatan Pendapatan</h5>
+                                    <p class="text-xs text-slate-600 mb-2">Menjumlahkan balas jasa pemilik faktor produksi (sewa, upah, bunga, laba).</p>
+                                    <code class="block bg-slate-100 p-2 rounded text-xs font-bold text-slate-800">Y = r + w + i + p</code>
+                                </div>
+                                <div class="p-4 rounded-xl border border-slate-200 bg-white">
+                                    <h5 class="font-bold text-amber-700 mb-1">3. Pendekatan Pengeluaran</h5>
+                                    <p class="text-xs text-slate-600 mb-2">Menjumlahkan belanja rumah tangga, investasi, pemerintah, dan ekspor neto.</p>
+                                    <code class="block bg-slate-100 p-2 rounded text-xs font-bold text-slate-800">Y = C + I + G + (X − M)</code>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">D. Pendapatan Per Kapita & Distribusi Pendapatan</h4>
+                            <p class="text-sm mb-3"><strong>Pendapatan Per Kapita (IPC)</strong> = Pendapatan Nasional (GNP/GDP) dibagi Jumlah Penduduk. Digunakan untuk mengukur tingkat kemakmuran rata-rata penduduk.</p>
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-sm">
+                                <h5 class="font-bold text-slate-900">Mengukur Kesenjangan Ekonomi: Kurva Lorenz & Koefisien Gini</h5>
+                                <p class="text-xs text-slate-600"><strong>Kurva Lorenz</strong> menggambarkan hubungan kumulatif persentase penduduk dengan persentase pendapatan. Semakin jauh kurva melengkung dari garis diagonal kemerataan sempurna, semakin tinggi ketimpangannya.</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-xs">
+                                    <div class="p-2.5 rounded-lg bg-emerald-100/70 text-emerald-900 font-semibold">Gini &lt; 0,3 : Ketimpangan Rendah</div>
+                                    <div class="p-2.5 rounded-lg bg-amber-100/70 text-amber-900 font-semibold">0,3 ≤ Gini ≤ 0,5 : Ketimpangan Sedang</div>
+                                    <div class="p-2.5 rounded-lg bg-rose-100/70 text-rose-900 font-semibold">Gini &gt; 0,5 : Ketimpangan Tinggi</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 5,
+                shortTitle: "Modul 5: Ketenagakerjaan",
+                title: "Ketenagakerjaan dan Sistem Upah",
+                subtitle: "Konsep Angkatan Kerja, Pengangguran, Peningkatan Kualitas SDM, dan Sistem Upah",
+                icon: "fa-briefcase",
+                color: "rose",
+                content: `
+                    <div class="space-y-6 text-slate-700 leading-relaxed">
+                        <div class="p-4 rounded-2xl bg-rose-50 border border-rose-100">
+                            <h4 class="font-display font-bold text-rose-900 mb-1">A. Klasifikasi Penduduk & Ketenagakerjaan</h4>
+                            <ul class="text-sm space-y-1.5 text-rose-950">
+                                <li><strong>Tenaga Kerja (Usia Kerja):</strong> Penduduk berusia 15 – 64 tahun yang mampu menghasilkan barang/jasa.</li>
+                                <li><strong>Angkatan Kerja:</strong> Penduduk usia kerja yang <em>bekerja</em> maupun yang <em>sedang mencari pekerjaan (menganggur)</em>.</li>
+                                <li><strong>Bukan Angkatan Kerja:</strong> Penduduk usia kerja yang masih bersekolah (pelajar/mahasiswa), mengurus rumah tangga, atau penerima pendapatan (pensiunan).</li>
+                                <li><strong>Rumus Tingkat Pengangguran Terbuka (TPT):</strong> <code>(Jumlah Pengangguran / Jumlah Angkatan Kerja) × 100%</code></li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">B. Jenis-Jenis Pengangguran & Cara Mengatasinya</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                                <div class="p-3.5 rounded-xl border border-slate-200 bg-white">
+                                    <h5 class="font-bold text-slate-900">1. Pengangguran Friksional</h5>
+                                    <p class="text-xs text-slate-600 mt-1">Bersifat sementara karena pencari kerja sedang mencari pekerjaan yang lebih baik atau menunggu panggilan kerja. <em>Solusi:</em> memperluas informasi lowongan kerja (job fair).</p>
+                                </div>
+                                <div class="p-3.5 rounded-xl border border-slate-200 bg-white">
+                                    <h5 class="font-bold text-slate-900">2. Pengangguran Struktural</h5>
+                                    <p class="text-xs text-slate-600 mt-1">Terjadi akibat perubahan struktur ekonomi (misal agraris ke industri/digital) sehingga keahlian pekerja tidak sesuai. <em>Solusi:</em> pelatihan vokasi (BLK) dan pendidikan ulang.</p>
+                                </div>
+                                <div class="p-3.5 rounded-xl border border-slate-200 bg-white">
+                                    <h5 class="font-bold text-slate-900">3. Pengangguran Siklikal (Konjungtur)</h5>
+                                    <p class="text-xs text-slate-600 mt-1">Akibat resesi/kemunduran ekonomi sehingga perusahaan melakukan PHK. <em>Solusi:</em> meningkatkan daya beli masyarakat dan proyek padat karya.</p>
+                                </div>
+                                <div class="p-3.5 rounded-xl border border-slate-200 bg-white">
+                                    <h5 class="font-bold text-slate-900">4. Pengangguran Musiman & Terselubung</h5>
+                                    <p class="text-xs text-slate-600 mt-1"><strong>Musiman:</strong> pergantian musim (petani saat paceklik). <strong>Terselubung:</strong> tenaga kerja bekerja tidak optimal karena kelebihan pekerja dibanding kebutuhan.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">C. Sistem Upah di Indonesia</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                    <strong class="text-brand-700">1. Upah Menurut Waktu:</strong> Dibayar berdasarkan lama bekerja (harian, mingguan, bulanan).
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                    <strong class="text-brand-700">2. Upah Menurut Satuan Hasil:</strong> Dibayar berdasarkan jumlah unit produk yang dihasilkan pekerja.
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                    <strong class="text-brand-700">3. Upah Borongan:</strong> Dibayar secara keseluruhan untuk menyelesaikan satu proyek tertentu (misal bangun rumah).
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                    <strong class="text-brand-700">4. Upah Minimum (UMP/UMK):</strong> Standar upah terendah yang ditetapkan pemerintah daerah untuk melindungi pekerja.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        /* =====================================================================
+           2. DATA CONTOH SOAL & PEMBAHASAN BERTAHAP (10 SOAL HOTS & HITUNGAN)
+           ===================================================================== */
+        const CONTOH_SOAL_DATA = [
+            {
+                id: 1,
+                topicId: 2,
+                topicName: "Bab 2: Koperasi & SHU",
+                difficulty: "Hitungan SHU",
+                question: "Koperasi Sejahtera pada tahun 2025 memperoleh SHU sebesar Rp40.000.000,00. Berdasarkan AD/ART, dialokasikan 25% untuk Jasa Modal dan 30% untuk Jasa Usaha Anggota. Total simpanan pokok dan wajib seluruh anggota adalah Rp80.000.000,00, sedangkan total penjualan koperasi kepada anggota mencapai Rp100.000.000,00. Jika Bu Rina memiliki simpanan pokok Rp1.000.000,00, simpanan wajib Rp3.000.000,00, dan berbelanja di koperasi sebesar Rp5.000.000,00, hitunglah total SHU yang diterima Bu Rina!",
+                steps: [
+                    { label: "Langkah 1: Identifikasi Data (Diketahui)", content: "• Total SHU = Rp40.000.000\n• Alokasi Jasa Modal (JM) = 25% × Rp40.000.000 = Rp10.000.000\n• Alokasi Jasa Usaha (JU) = 30% × Rp40.000.000 = Rp12.000.000\n• Total Simpanan Koperasi = Rp80.000.000\n• Total Penjualan Koperasi = Rp100.000.000\n• Simpanan Bu Rina = Rp1.000.000 + Rp3.000.000 = Rp4.000.000\n• Pembelian Bu Rina = Rp5.000.000" },
+                    { label: "Langkah 2: Hitung Jasa Modal (JM) Bu Rina", content: "JM Bu Rina = (Simpanan Bu Rina / Total Simpanan) × Alokasi JM\nJM Bu Rina = (Rp4.000.000 / Rp80.000.000) × Rp10.000.000\nJM Bu Rina = (1 / 20) × Rp10.000.000 = Rp500.000,00" },
+                    { label: "Langkah 3: Hitung Jasa Usaha (JU) Bu Rina", content: "JU Bu Rina = (Pembelian Bu Rina / Total Penjualan) × Alokasi JU\nJU Bu Rina = (Rp5.000.000 / Rp100.000.000) × Rp12.000.000\nJU Bu Rina = (1 / 20) × Rp12.000.000 = Rp600.000,00" },
+                    { label: "Langkah 4: Kesimpulan Total SHU Diterima", content: "Total SHU Bu Rina = JM + JU = Rp500.000 + Rp600.000 = Rp1.100.000,00." }
+                ]
+            },
+            {
+                id: 2,
+                topicId: 4,
+                topicName: "Bab 4: Pendapatan Nasional",
+                difficulty: "Hitungan NNI ke DI",
+                question: "Diketahui data ekonomi Negara Astina (dalam triliun rupiah): GNP = Rp1.200, Penyusutan = Rp120, Pajak Tidak Langsung = Rp80, Subsidi = Rp20, Laba Ditahan = Rp45, Iuran Jaminan Sosial = Rp15, Transfer Payment = Rp30, dan Pajak Langsung = Rp50. Hitunglah besarnya Disposable Income (DI) Negara Astina!",
+                steps: [
+                    { label: "Langkah 1: Hitung Net National Product (NNP)", content: "NNP = GNP − Penyusutan\nNNP = Rp1.200 − Rp120 = Rp1.080 triliun" },
+                    { label: "Langkah 2: Hitung Net National Income (NNI)", content: "NNI = NNP − Pajak Tidak Langsung + Subsidi\nNNI = Rp1.080 − Rp80 + Rp20 = Rp1.020 triliun" },
+                    { label: "Langkah 3: Hitung Personal Income (PI)", content: "PI = (NNI + Transfer Payment) − (Laba Ditahan + Iuran Jaminan Sosial)\nPI = (Rp1.020 + Rp30) − (Rp45 + Rp15)\nPI = Rp1.050 − Rp60 = Rp990 triliun" },
+                    { label: "Langkah 4: Kesimpulan Disposable Income (DI)", content: "DI = PI − Pajak Langsung\nDI = Rp990 − Rp50 = Rp940 triliun." }
+                ]
+            },
+            {
+                id: 3,
+                topicId: 4,
+                topicName: "Bab 4: Pendapatan Nasional",
+                difficulty: "Metode Pengeluaran",
+                question: "Data perekonomian suatu negara (dalam miliar USD) menunjukkan: Konsumsi rumah tangga = $450, Investasi swasta = $200, Pengeluaran pemerintah = $180, Ekspor = $120, Impor = $90, Sewa tanah = $80, dan Upah tenaga kerja = $310. Berapakah pendapatan nasional menggunakan pendekatan pengeluaran?",
+                steps: [
+                    { label: "Langkah 1: Identifikasi Komponen Pengeluaran", content: "Komponen pendekatan pengeluaran meliputi Konsumsi (C), Investasi (I), Belanja Pemerintah (G), Ekspor (X), dan Impor (M).\nCatatan: Data Sewa ($80) dan Upah ($310) adalah pengecoh karena merupakan komponen pendekatan pendapatan." },
+                    { label: "Langkah 2: Tuliskan Rumus Pendekatan Pengeluaran", content: "Y = C + I + G + (X − M)" },
+                    { label: "Langkah 3: Substitusi Angka & Perhitungan", content: "Y = 450 + 200 + 180 + (120 − 90)\nY = 830 + 30 = 860" },
+                    { label: "Langkah 4: Kesimpulan", content: "Besarnya pendapatan nasional dengan pendekatan pengeluaran adalah $860 miliar." }
+                ]
+            },
+            {
+                id: 4,
+                topicId: 5,
+                topicName: "Bab 5: Ketenagakerjaan & Upah",
+                difficulty: "Hitungan TPT",
+                question: "Di Kabupaten Maju terdapat total penduduk sebanyak 1.200.000 jiwa. Sebanyak 800.000 jiwa termasuk penduduk usia kerja. Dari jumlah usia kerja tersebut, 150.000 jiwa adalah pelajar/mahasiswa dan 100.000 jiwa mengurus rumah tangga. Jika penduduk yang sudah bekerja sebanyak 506.000 jiwa, hitunglah Tingkat Pengangguran Terbuka (TPT) di kabupaten tersebut!",
+                steps: [
+                    { label: "Langkah 1: Hitung Jumlah Angkatan Kerja", content: "Angkatan Kerja = Penduduk Usia Kerja − Bukan Angkatan Kerja\nAngkatan Kerja = 800.000 − (150.000 + 100.000) = 550.000 jiwa" },
+                    { label: "Langkah 2: Hitung Jumlah Pengangguran", content: "Pengangguran = Angkatan Kerja − Penduduk Bekerja\nPengangguran = 550.000 − 506.000 = 44.000 jiwa" },
+                    { label: "Langkah 3: Hitung Tingkat Pengangguran Terbuka (TPT)", content: "TPT = (Jumlah Pengangguran / Jumlah Angkatan Kerja) × 100%\nTPT = (44.000 / 550.000) × 100% = 0,08 × 100% = 8%" },
+                    { label: "Langkah 4: Kesimpulan", content: "Tingkat Pengangguran Terbuka di Kabupaten Maju adalah sebesar 8%." }
+                ]
+            },
+            {
+                id: 5,
+                topicId: 1,
+                topicName: "Bab 1: Badan Usaha",
+                difficulty: "Studi Kasus HOTS",
+                question: "Andi, Budi, dan Candra sepakat mendirikan usaha kuliner. Andi dan Budi bertindak sebagai pengelola harian sekaligus penanggung jawab penuh apabila usaha mengalami kerugian hingga ke harta pribadi. Sementara Candra hanya menyetorkan modal Rp200 juta tanpa ikut campur pengelolaan harian. Analisislah bentuk badan usaha yang mereka dirikan serta kedudukan Candra!",
+                steps: [
+                    { label: "Langkah 1: Identifikasi Ciri-Ciri Usaha", content: "Terdapat pemisahan peran antara pemilik yang aktif mengelola (Andi & Budi) dengan pemilik yang hanya menyetor modal (Candra)." },
+                    { label: "Langkah 2: Cocokkan dengan Jenis Badan Usaha", content: "Persekutuan yang memiliki dua jenis sekutu (sekutu aktif dan sekutu pasif) adalah Persekutuan Komanditer (Commanditaire Vennootschap / CV)." },
+                    { label: "Langkah 3: Analisis Kedudukan Hukum", content: "• Andi & Budi = Sekutu Aktif (Komplementer), bertanggung jawab tidak terbatas.\n• Candra = Sekutu Pasif (Komanditer), bertanggung jawab terbatas hanya sebesar modal yang disetor (Rp200 juta)." },
+                    { label: "Langkah 4: Kesimpulan", content: "Badan usaha tersebut adalah CV, dan kedudukan Candra adalah Sekutu Pasif (Komanditer)." }
+                ]
+            },
+            {
+                id: 6,
+                topicId: 3,
+                topicName: "Bab 3: Manajemen",
+                difficulty: "Analisis Fungsi POAC",
+                question: "Menjelang musim panen raya, Manajer Operasional PT Agro Nusantara melakukan inspeksi mendadak ke gudang penyimpanan dan menemukan tingkat kelembapan udara melebihi standar sehingga berisiko merusak kualitas beras. Manajer tersebut segera memerintahkan pemasangan alat dehumidifier tambahan agar standar mutu tetap terjaga. Fungsi manajemen apakah yang sedang dijalankan manajer tersebut?",
+                steps: [
+                    { label: "Langkah 1: Identifikasi Tindakan Manajer", content: "Manajer melakukan inspeksi (pengukuran kondisi aktual), membandingkan dengan standar mutu, menemukan penyimpangan (kelembapan berlebih), dan melakukan tindakan korektif." },
+                    { label: "Langkah 2: Kaitkan dengan Teori POAC", content: "Proses memantau kegiatan, membandingkan hasil dengan standar yang direncanakan, dan mengoreksi penyimpangan merupakan inti dari fungsi Pengendalian (Controlling)." },
+                    { label: "Langkah 3: Kesimpulan", content: "Fungsi manajemen yang dijalankan adalah Controlling (Pengendalian/Pengawasan)." }
+                ]
+            },
+            {
+                id: 7,
+                topicId: 2,
+                topicName: "Bab 2: Koperasi & SHU",
+                difficulty: "Hitungan Simpanan Anggota",
+                question: "Koperasi Tani Makmur membagikan SHU Jasa Modal sebesar Rp15.000.000,00. Total simpanan pokok anggota Rp20.000.000,00, total simpanan wajib Rp80.000.000,00, dan total simpanan sukarela Rp50.000.000,00. Jika Pak Dedi menerima SHU Jasa Modal sebesar Rp750.000,00, berapakah jumlah simpanan pokok dan wajib milik Pak Dedi?",
+                steps: [
+                    { label: "Langkah 1: Tentukan Total Modal Koperasi yang Dihitung", content: "Ingat! Simpanan sukarela TIDAK dihitung dalam pembagian SHU Jasa Modal.\nTotal Simpanan Koperasi = Simpanan Pokok + Simpanan Wajib\nTotal Simpanan Koperasi = Rp20.000.000 + Rp80.000.000 = Rp100.000.000,00" },
+                    { label: "Langkah 2: Gunakan Rumus Jasa Modal", content: "JM Pak Dedi = (Simpanan Pak Dedi / Total Simpanan Koperasi) × Bagian SHU Jasa Modal\nRp750.000 = (Simpanan Pak Dedi / Rp100.000.000) × Rp15.000.000" },
+                    { label: "Langkah 3: Hitung Simpanan Pak Dedi", content: "Simpanan Pak Dedi = (Rp750.000 × Rp100.000.000) / Rp15.000.000\nSimpanan Pak Dedi = 0,05 × Rp100.000.000 = Rp5.000.000,00" },
+                    { label: "Langkah 4: Kesimpulan", content: "Jumlah simpanan pokok dan simpanan wajib Pak Dedi adalah Rp5.000.000,00." }
+                ]
+            },
+            {
+                id: 8,
+                topicId: 4,
+                topicName: "Bab 4: Pendapatan Nasional",
+                difficulty: "Pendekatan Pendapatan",
+                question: "Diketahui data keuangan suatu negara (dalam triliun): Pendapatan sewa tanah Rp150, Upah/gaji karyawan Rp420, Belanja pemerintah Rp230, Bunga modal Rp90, Laba pengusaha Rp140, dan Investasi Rp190. Hitunglah pendapatan nasional menggunakan pendekatan pendapatan!",
+                steps: [
+                    { label: "Langkah 1: Identifikasi Komponen Pendekatan Pendapatan", content: "Pendekatan pendapatan menghitung balas jasa faktor produksi: Sewa (r), Upah (w), Bunga (i), dan Laba (p). Belanja pemerintah dan investasi diabaikan." },
+                    { label: "Langkah 2: Masukkan ke Rumus Y = r + w + i + p", content: "Y = 150 + 420 + 90 + 140" },
+                    { label: "Langkah 3: Hitung Hasil Penjumlahan", content: "Y = 800 triliun" },
+                    { label: "Langkah 4: Kesimpulan", content: "Pendapatan nasional negara tersebut adalah Rp800 triliun." }
+                ]
+            },
+            {
+                id: 9,
+                topicId: 5,
+                topicName: "Bab 5: Ketenagakerjaan & Upah",
+                difficulty: "Hitungan Sistem Upah",
+                question: "Sebuah perusahaan konveksi menerapkan sistem upah satuan hasil progresif. Tarif standar adalah Rp12.000,00 per kemeja hingga target 50 kemeja per minggu. Jika pekerja mampu menjahit lebih dari 50 kemeja, kelebihannya dibayar Rp15.000,00 per kemeja. Pada minggu ini, Sinta berhasil menyelesaikan 64 kemeja. Berapa total upah yang diterima Sinta?",
+                steps: [
+                    { label: "Langkah 1: Hitung Upah Target Standar (50 unit pertama)", content: "Upah Standar = 50 kemeja × Rp12.000 = Rp600.000,00" },
+                    { label: "Langkah 2: Hitung Kelebihan Produksi", content: "Kelebihan unit = 64 − 50 = 14 kemeja\nUpah Kelebihan = 14 kemeja × Rp15.000 = Rp210.000,00" },
+                    { label: "Langkah 3: Jumlahkan Total Upah", content: "Total Upah = Rp600.000 + Rp210.000 = Rp810.000,00" },
+                    { label: "Langkah 4: Kesimpulan", content: "Total upah yang diterima Sinta pada minggu ini adalah Rp810.000,00." }
+                ]
+            },
+            {
+                id: 10,
+                topicId: 1,
+                topicName: "Bab 1: Badan Usaha",
+                difficulty: "Analisis BUMN",
+                question: "Pemerintah mengubah status hukum sebuah BUMN dari Perusahaan Umum (Perum) menjadi Perusahaan Perseroan (Persero) melalui penjualan sebagian sahamnya kepada publik di Bursa Efek Indonesia, dengan tetap mempertahankan kepemilikan saham negara sebesar 60%. Jelaskan dua dampak utama perubahan status tersebut!",
+                steps: [
+                    { label: "Langkah 1: Analisis Perubahan Struktur Modal", content: "Pada Perum, modal 100% milik negara dan tidak terbagi atas saham. Saat menjadi Persero, modal terbagi atas saham dan negara wajib memiliki minimal 51% saham (dalam kasus ini 60% tetap dikuasai negara)." },
+                    { label: "Langkah 2: Analisis Orientasi & Status Pegawai", content: "Orientasi usaha semakin fokus pada efisiensi dan perolehan keuntungan (profit oriented) tanpa meninggalkan pelayanan publik, serta status pegawai berubah dari pegawai BUMN menjadi pegawai swasta yang tunduk pada UU Ketenagakerjaan." },
+                    { label: "Langkah 3: Kesimpulan", content: "Perubahan menjadi Persero membuka akses pendanaan dari pasar modal untuk ekspansi usaha sambil tetap mempertahankan kendali mayoritas negara (60%)." }
+                ]
+            }
+        ];
+
+        /* =====================================================================
+           3. BANK SOAL EVALUASI LENGKAP (36 SOAL PILIHAN GANDA + PEMBAHASAN)
+           ===================================================================== */
+        const QUESTION_BANK = [
+            // --- MODUL 1: BADAN USAHA (7 SOAL) ---
+            {
+                id: 101,
+                topicId: 1,
+                topicName: "Badan Usaha",
+                question: "Perbedaan mendasar antara badan usaha dan perusahaan terletak pada fungsinya, yaitu...",
+                options: [
+                    "Badan usaha merupakan kesatuan yuridis dan ekonomis pencari laba, sedangkan perusahaan merupakan kesatuan teknis tempat berlangsungnya produksi",
+                    "Badan usaha hanya dimiliki oleh pemerintah, sedangkan perusahaan selalu dimiliki oleh pihak swasta",
+                    "Badan usaha tidak memerlukan modal uang, sedangkan perusahaan wajib memiliki modal saham",
+                    "Badan usaha berada di bawah pengawasan OJK, sedangkan perusahaan berada di bawah Kementerian Perindustrian"
+                ],
+                correctIndex: 0,
+                explanation: "Badan usaha adalah kesatuan yuridis (hukum) dan ekonomis yang bertujuan mencari keuntungan atau memberi layanan, sedangkan perusahaan adalah unit teknis tempat proses produksi barang/jasa dilaksanakan."
+            },
+            {
+                id: 102,
+                topicId: 1,
+                topicName: "Badan Usaha",
+                question: "Ciri utama BUMN yang berbentuk Perusahaan Perseroan (Persero) sesuai UU No. 19 Tahun 2003 adalah...",
+                options: [
+                    "Modalnya terbagi atas saham di mana paling sedikit 51% sahamnya dimiliki oleh negara",
+                    "Seluruh modalnya dimiliki negara dan tidak terbagi atas saham",
+                    "Pegawainya berstatus sebagai Aparatur Sipil Negara (ASN)",
+                    "Tujuan utamanya semata-mata pelayanan sosial tanpa memperhitungkan laba"
+                ],
+                correctIndex: 0,
+                explanation: "Persero memiliki modal yang terbagi atas saham dengan kepemilikan negara minimal 51%, bertujuan mengejar keuntungan (profit oriented), dan pegawainya berstatus pegawai swasta."
+            },
+            {
+                id: 103,
+                topicId: 1,
+                topicName: "Badan Usaha",
+                question: "Dalam Persekutuan Komanditer (CV), sekutu yang hanya menyerahkan modal tanpa ikut serta dalam pengurusan perusahaan dan bertanggung jawab sebatas modal yang disetor disebut...",
+                options: [
+                    "Sekutu komanditer (sekutu pasif)",
+                    "Sekutu komplementer (sekutu aktif)",
+                    "Sekutu firmant",
+                    "Komisaris utama"
+                ],
+                correctIndex: 0,
+                explanation: "CV memiliki dua jenis sekutu: sekutu komplementer (aktif mengelola & tanggung jawab tidak terbatas) dan sekutu komanditer (pasif hanya menyetor modal & tanggung jawab terbatas)."
+            },
+            {
+                id: 104,
+                topicId: 1,
+                topicName: "Badan Usaha",
+                question: "Kekuasaan tertinggi dalam struktur organisasi Perseroan Terbatas (PT) yang berwenang mengangkat dan memberhentikan direksi berada pada...",
+                options: [
+                    "Rapat Umum Pemegang Saham (RUPS)",
+                    "Dewan Komisaris",
+                    "Direktur Utama",
+                    "Rapat Anggota Tahunan"
+                ],
+                correctIndex: 0,
+                explanation: "RUPS (Rapat Umum Pemegang Saham) merupakan organ tertinggi dalam PT yang memiliki wewenang eksklusif seperti mengangkat/memberhentikan direksi dan komisaris serta menetapkan pembagian dividen."
+            },
+            {
+                id: 105,
+                topicId: 1,
+                topicName: "Badan Usaha",
+                question: "Salah satu peran penting Badan Usaha Milik Daerah (BUMD) bagi perekonomian daerah adalah...",
+                options: [
+                    "Menjadi salah satu sumber Pendapatan Asli Daerah (PAD) dan melayani kebutuhan masyarakat daerah",
+                    "Menguasai seluruh cabang produksi yang menyangkut hajat hidup orang banyak secara nasional",
+                    "Menggantikan peran bank sentral dalam menjaga stabilitas nilai tukar rupiah",
+                    "Menyalurkan dana APBN langsung kepada perusahaan swasta asing"
+                ],
+                correctIndex: 0,
+                explanation: "BUMD (seperti PDAM dan Bank Pembangunan Daerah) berperan menggerakkan ekonomi lokal, melayani publik daerah, serta menyumbang laba bagi Pendapatan Asli Daerah (PAD)."
+            },
+            {
+                id: 106,
+                topicId: 1,
+                topicName: "Badan Usaha",
+                question: "Kelemahan utama dari bentuk badan usaha Perusahaan Perseorangan dan Firma adalah...",
+                options: [
+                    "Tanggung jawab pemilik tidak terbatas sehingga harta pribadi dapat disita untuk melunasi utang usaha",
+                    "Proses pendiriannya memerlukan akta notaris dan pengesahan Menteri Hukum dan HAM yang rumit",
+                    "Pengambilan keputusan berjalan sangat lambat karena harus melalui pemungutan suara",
+                    "Keuntungan usaha wajib dibagikan kepada masyarakat sekitar sebagai dana cadangan"
+                ],
+                correctIndex: 0,
+                explanation: "Baik Perusahaan Perseorangan maupun Firma memiliki tanggung jawab tidak terbatas (tanggung jawab renteng pada Firma), artinya kekayaan pribadi pemilik ikut menanggung kewajiban utang perusahaan."
+            },
+            {
+                id: 107,
+                topicId: 1,
+                topicName: "Badan Usaha",
+                question: "Perum Bulog dan Perum Damri merupakan contoh BUMN berbentuk Perusahaan Umum yang memiliki karakteristik...",
+                options: [
+                    "Modalnya dimiliki seluruhnya oleh negara dan tidak terbagi atas saham",
+                    "Sahamnya diperjualbelikan secara bebas di Bursa Efek Indonesia",
+                    "Berorientasi penuh pada maksimalisasi keuntungan bagi pemegang saham",
+                    "Didirikan bersama antara pemerintah daerah dan investor asing"
+                ],
+                correctIndex: 0,
+                explanation: "Perum (Perusahaan Umum) adalah BUMN yang seluruh modalnya dimiliki negara, tidak terbagi atas saham, dan bertujuan untuk kemanfaatan umum berupa penyediaan barang/jasa bermutu sekaligus memupuk keuntungan."
+            },
+
+            // --- MODUL 2: KOPERASI & SHU (8 SOAL) ---
+            {
+                id: 201,
+                topicId: 2,
+                topicName: "Koperasi",
+                question: "Landasan struktural dan asas koperasi di Indonesia menurut UU No. 25 Tahun 1992 adalah...",
+                options: [
+                    "UUD 1945 Pasal 33 Ayat (1) dan asas kekeluargaan",
+                    "Pancasila dan asas demokrasi liberal",
+                    "UUD 1945 Pasal 34 dan asas gotong royong",
+                    "TAP MPR dan asas efisiensi pasar"
+                ],
+                correctIndex: 0,
+                explanation: "Landasan idiil koperasi adalah Pancasila, landasan strukturalnya adalah UUD 1945 Pasal 33 Ayat (1), dan asasnya adalah asas kekeluargaan."
+            },
+            {
+                id: 202,
+                topicId: 2,
+                topicName: "Koperasi",
+                question: "Prinsip demokrasi dalam pengelolaan koperasi diwujudkan melalui aturan...",
+                options: [
+                    "Setiap anggota memiliki satu hak suara yang sama tanpa memandang besarnya simpanan",
+                    "Hak suara anggota ditentukan berdasarkan jumlah simpanan pokok dan wajib yang disetor",
+                    "Pengurus koperasi ditunjuk langsung oleh Dinas Koperasi setempat",
+                    "Pembagian SHU dibagi rata sama besar kepada seluruh anggota"
+                ],
+                correctIndex: 0,
+                explanation: "Koperasi menganut prinsip 'one man one vote' (satu anggota satu suara), berbeda dengan PT yang hak suaranya bergantung pada jumlah kepemilikan saham."
+            },
+            {
+                id: 203,
+                topicId: 2,
+                topicName: "Koperasi",
+                question: "Simpanan yang wajib dibayarkan oleh anggota kepada koperasi pada saat pertama kali masuk menjadi anggota dan tidak dapat diambil kembali selama masih menjadi anggota disebut...",
+                options: [
+                    "Simpanan pokok",
+                    "Simpanan wajib",
+                    "Simpanan sukarela",
+                    "Dana cadangan"
+                ],
+                correctIndex: 0,
+                explanation: "Simpanan pokok dibayar satu kali saat mendaftar menjadi anggota dengan nominal sama untuk semua anggota dan tidak dapat diambil selama keanggotaan masih aktif."
+            },
+            {
+                id: 204,
+                topicId: 2,
+                topicName: "Koperasi",
+                question: "Perangkat organisasi koperasi yang memegang kekuasaan tertinggi serta berwenang menetapkan AD/ART dan pembagian SHU adalah...",
+                options: [
+                    "Rapat Anggota",
+                    "Pengurus Koperasi",
+                    "Pengawas Koperasi",
+                    "Dewan Penasihat"
+                ],
+                correctIndex: 0,
+                explanation: "Perangkat organisasi koperasi terdiri atas Rapat Anggota (pemegang kekuasaan tertinggi), Pengurus (pelaksana), dan Pengawas."
+            },
+            {
+                id: 205,
+                topicId: 2,
+                topicName: "Koperasi",
+                question: "Koperasi yang anggotanya terdiri dari para produsen (seperti pengrajin batik atau peternak sapi perah) yang bekerja sama memproduksi dan memasarkan hasil produksinya disebut...",
+                options: [
+                    "Koperasi produsen",
+                    "Koperasi konsumen",
+                    "Koperasi simpan pinjam",
+                    "Koperasi jasa"
+                ],
+                correctIndex: 0,
+                explanation: "Koperasi produsen beranggotakan para produsen barang/jasa yang bertujuan menyediakan bahan baku dan memasarkan hasil produksi anggotanya."
+            },
+            {
+                id: 206,
+                topicId: 2,
+                topicName: "Koperasi",
+                question: "Koperasi Maju Bersama memperoleh SHU Rp30.000.000,00. Alokasi Jasa Modal 20% dan Jasa Anggota 25%. Total simpanan pokok dan wajib seluruh anggota Rp60.000.000,00 dan total omzet penjualan ke anggota Rp150.000.000,00. Jika Dani memiliki total simpanan Rp3.000.000,00 dan berbelanja Rp6.000.000,00, maka total SHU Dani adalah...",
+                options: [
+                    "Rp600.000,00",
+                    "Rp300.000,00",
+                    "Rp450.000,00",
+                    "Rp750.000,00"
+                ],
+                correctIndex: 0,
+                explanation: "Alokasi JM = 20% × 30 jt = 6 jt. Alokasi JA = 25% × 30 jt = 7,5 jt. JM Dani = (3 jt / 60 jt) × 6 jt = Rp300.000. JA Dani = (6 jt / 150 jt) × 7,5 jt = Rp300.000. Total SHU Dani = Rp300.000 + Rp300.000 = Rp600.000,00."
+            },
+            {
+                id: 207,
+                topicId: 2,
+                topicName: "Koperasi",
+                question: "Diketahui SHU Koperasi Karya sebesar Rp50.000.000,00 dengan bagian Jasa Modal 20%. Total simpanan pokok Rp25.000.000,00, simpanan wajib Rp75.000.000,00, dan simpanan sukarela Rp40.000.000,00. Jika Rina memiliki simpanan pokok Rp500.000,00, simpanan wajib Rp1.500.000,00, dan simpanan sukarela Rp1.000.000,00, berapakah Jasa Modal yang diterima Rina?",
+                options: [
+                    "Rp200.000,00",
+                    "Rp300.000,00",
+                    "Rp214.285,00",
+                    "Rp250.000,00"
+                ],
+                correctIndex: 0,
+                explanation: "Simpanan sukarela tidak ikut dihitung dalam modal koperasi. Total Modal = 25 jt + 75 jt = 100 jt. Simpanan Rina = 500 rb + 1,5 jt = 2 jt. Bagian JM = 20% × 50 jt = 10 jt. Maka JM Rina = (2 jt / 100 jt) × 10 jt = Rp200.000,00."
+            },
+            {
+                id: 208,
+                topicId: 2,
+                topicName: "Koperasi",
+                question: "Salah satu upaya paling efektif untuk mengatasi rendahnya partisipasi anggota dalam memajukan usaha koperasi sekolah maupun koperasi masyarakat adalah...",
+                options: [
+                    "Meningkatkan edukasi perkoperasian serta menyediakan barang/jasa yang sesuai kebutuhan riil anggota dengan harga bersaing",
+                    "Mewajibkan seluruh anggota meminjam uang dalam jumlah besar setiap bulan",
+                    "Menghapus simpanan wajib agar anggota tidak terbebani iuran",
+                    "Menyerahkan seluruh pengelolaan koperasi kepada pihak swasta asing"
+                ],
+                correctIndex: 0,
+                explanation: "Koperasi akan berkembang pesat apabila anggotanya memahami manfaat berkoperasi (pendidikan perkoperasian) dan koperasi mampu melayani kebutuhan anggota secara kompetitif."
+            },
+
+            // --- MODUL 3: MANAJEMEN (7 SOAL) ---
+            {
+                id: 301,
+                topicId: 3,
+                topicName: "Manajemen",
+                question: "Dalam unsur-unsur manajemen (6M), unsur yang dianggap paling menentukan keberhasilan organisasi karena berperan merencanakan, menggerakkan, dan mengendalikan unsur lainnya adalah...",
+                options: [
+                    "Man (Manusia)",
+                    "Money (Uang)",
+                    "Machines (Mesin)",
+                    "Market (Pasar)"
+                ],
+                correctIndex: 0,
+                explanation: "Man (Manusia) adalah unsur terpenting dalam manajemen karena manusia yang menetapkan tujuan dan mengoperasikan kelima unsur lainnya (Money, Materials, Machines, Methods, Market)."
+            },
+            {
+                id: 302,
+                topicId: 3,
+                topicName: "Manajemen",
+                question: "Keterampilan konseptual (conceptual skill) yaitu kemampuan melihat organisasi secara keseluruhan dan merumuskan strategi jangka panjang paling dibutuhkan oleh tingkatan...",
+                options: [
+                    "Manajemen puncak (Top Management)",
+                    "Manajemen menengah (Middle Management)",
+                    "Manajemen lini pertama (Lower Management)",
+                    "Staf administrasi operasional"
+                ],
+                correctIndex: 0,
+                explanation: "Manajemen puncak (seperti CEO/Direktur Utama) bertugas merumuskan kebijakan strategis jangka panjang sehingga sangat membutuhkan conceptual skill."
+            },
+            {
+                id: 303,
+                topicId: 3,
+                topicName: "Manajemen",
+                question: "Kepala bagian, manajer cabang, dan kepala divisi dalam struktur perusahaan termasuk ke dalam tingkatan...",
+                options: [
+                    "Manajemen menengah (Middle Management)",
+                    "Manajemen puncak (Top Management)",
+                    "Manajemen pelaksana (Lower Management)",
+                    "Dewan komisaris"
+                ],
+                correctIndex: 0,
+                explanation: "Manajemen menengah berada di antara manajemen puncak dan lini pertama, bertugas menerjemahkan strategi puncak menjadi rencana operasional divisi/cabang."
+            },
+            {
+                id: 304,
+                topicId: 3,
+                topicName: "Manajemen",
+                question: "Sebuah perusahaan garmen membagi karyawannya ke dalam divisi pemotongan kain, divisi penjahitan, dan divisi pengemasan sesuai keahlian masing-masing. Tindakan ini mencerminkan fungsi manajemen...",
+                options: [
+                    "Organizing (Pengorganisasian)",
+                    "Planning (Perencanaan)",
+                    "Actuating (Penggerakan)",
+                    "Controlling (Pengendalian)"
+                ],
+                correctIndex: 0,
+                explanation: "Organizing adalah proses mengelompokkan kegiatan, membagi tugas, dan menetapkan wewenang sesuai kompetensi (the right man in the right place)."
+            },
+            {
+                id: 305,
+                topicId: 3,
+                topicName: "Manajemen",
+                question: "Pimpinan memberikan motivasi kerja, pengarahan langsung, serta insentif penghargaan kepada tim penjualan agar bersemangat mencapai target bulanan. Kegiatan ini termasuk fungsi...",
+                options: [
+                    "Actuating (Penggerakan)",
+                    "Planning (Perencanaan)",
+                    "Organizing (Pengorganisasian)",
+                    "Budgeting (Penganggaran)"
+                ],
+                correctIndex: 0,
+                explanation: "Actuating adalah fungsi menggerakkan, membimbing, dan memotivasi anggota organisasi agar bekerja secara efektif sesuai rencana."
+            },
+            {
+                id: 306,
+                topicId: 3,
+                topicName: "Manajemen",
+                question: "Strategi bauran pemasaran 4P yang menjadi fokus utama dalam bidang Manajemen Pemasaran terdiri atas...",
+                options: [
+                    "Product, Price, Place, dan Promotion",
+                    "Planning, Production, People, dan Profit",
+                    "Price, Process, Physical, dan Public",
+                    "Product, Purchasing, Payment, dan Packaging"
+                ],
+                correctIndex: 0,
+                explanation: "Bauran pemasaran (Marketing Mix) 4P terdiri atas Product (Produk), Price (Harga), Place (Tempat/Distribusi), dan Promotion (Promosi)."
+            },
+            {
+                id: 307,
+                topicId: 3,
+                topicName: "Manajemen",
+                question: "Kegiatan menyusun kriteria pelamar kerja, melakukan wawancara seleksi, serta mengadakan pelatihan peningkatan kompetensi karyawan merupakan tugas dari bidang...",
+                options: [
+                    "Manajemen Sumber Daya Manusia (Personalia)",
+                    "Manajemen Produksi",
+                    "Manajemen Keuangan",
+                    "Manajemen Administrasi"
+                ],
+                correctIndex: 0,
+                explanation: "Rekrutmen, seleksi, pelatihan (training), penilaian kinerja, dan kompensasi karyawan merupakan ruang lingkup Manajemen SDM."
+            },
+
+            // --- MODUL 4: PENDAPATAN NASIONAL & KESENJANGAN EKONOMI (7 SOAL) ---
+            {
+                id: 401,
+                topicId: 4,
+                topicName: "Pendapatan Nasional",
+                question: "Nilai seluruh barang dan jasa akhir yang dihasilkan oleh faktor-faktor produksi milik warga negara suatu negara, baik yang berada di dalam negeri maupun di luar negeri dalam satu tahun disebut...",
+                options: [
+                    "Gross National Product (GNP)",
+                    "Gross Domestic Product (GDP)",
+                    "Net National Income (NNI)",
+                    "Disposable Income (DI)"
+                ],
+                correctIndex: 0,
+                explanation: "GNP (Produk Nasional Bruto) menghitung produksi berdasarkan kewarganegaraan (WNI di dalam negeri + WNI di luar negeri), sedangkan GDP berdasarkan batas wilayah."
+            },
+            {
+                id: 402,
+                topicId: 4,
+                topicName: "Pendapatan Nasional",
+                question: "Diketahui data ekonomi Negara X (dalam miliar): GDP = Rp5.400, Pendapatan WNA di Negara X = Rp650, Pendapatan WNI di luar negeri = Rp400, dan Penyusutan = Rp300. Besarnya Net National Product (NNP) Negara X adalah...",
+                options: [
+                    "Rp4.850 miliar",
+                    "Rp5.150 miliar",
+                    "Rp5.350 miliar",
+                    "Rp4.450 miliar"
+                ],
+                correctIndex: 0,
+                explanation: "GNP = GDP + (WNI di LN − WNA di DN) = 5.400 + (400 − 650) = 5.150 miliar. Kemudian NNP = GNP − Penyusutan = 5.150 − 300 = Rp4.850 miliar."
+            },
+            {
+                id: 403,
+                topicId: 4,
+                topicName: "Pendapatan Nasional",
+                question: "Pendapatan yang benar-benar siap dibelanjakan atau ditabung oleh rumah tangga setelah dikurangi pajak langsung (seperti Pajak Penghasilan) disebut...",
+                options: [
+                    "Disposable Income (DI)",
+                    "Personal Income (PI)",
+                    "Net National Income (NNI)",
+                    "Gross Domestic Product (GDP)"
+                ],
+                correctIndex: 0,
+                explanation: "Disposable Income (DI) diperoleh dari Personal Income (PI) dikurangi pajak langsung, merupakan pendapatan bersih yang siap digunakan masyarakat."
+            },
+            {
+                id: 404,
+                topicId: 4,
+                topicName: "Pendapatan Nasional",
+                question: "Dalam perhitungan pendapatan nasional dengan pendekatan produksi, yang dijumlahkan adalah nilai tambah (value added) dari setiap tahapan produksi. Tujuan utama penggunaan konsep nilai tambah adalah...",
+                options: [
+                    "Menghindari terjadinya penghitungan ganda (double counting)",
+                    "Memperbesar angka pertumbuhan ekonomi nasional",
+                    "Menghilangkan pengaruh inflasi terhadap harga barang",
+                    "Menghitung besarnya pajak pertambahan nilai yang diterima negara"
+                ],
+                correctIndex: 0,
+                explanation: "Menghitung nilai tambah (selisih nilai output dengan nilai bahan baku antara) mencegah terjadinya penghitungan ganda (double counting) atas barang yang sama."
+            },
+            {
+                id: 405,
+                topicId: 4,
+                topicName: "Pendapatan Nasional",
+                question: "Diketahui data ekonomi suatu negara (dalam triliun): Konsumsi masyarakat Rp1.800, Investasi Rp750, Pengeluaran pemerintah Rp600, Ekspor Rp450, dan Impor Rp400. Pendapatan nasional dengan pendekatan pengeluaran adalah...",
+                options: [
+                    "Rp3.200 triliun",
+                    "Rp4.000 triliun",
+                    "Rp3.100 triliun",
+                    "Rp2.750 triliun"
+                ],
+                correctIndex: 0,
+                explanation: "Rumus pendekatan pengeluaran: Y = C + I + G + (X − M) = 1.800 + 750 + 600 + (450 − 400) = 3.150 + 50 = Rp3.200 triliun."
+            },
+            {
+                id: 406,
+                topicId: 4,
+                topicName: "Pendapatan Nasional",
+                question: "Jika Kurva Lorenz suatu negara semakin melengkung jauh menjauhi garis diagonal kemerataan sempurna, hal ini menunjukkan bahwa...",
+                options: [
+                    "Distribusi pendapatan semakin tidak merata (kesenjangan ekonomi semakin tinggi)",
+                    "Distribusi pendapatan semakin merata di seluruh lapisan masyarakat",
+                    "Pendapatan per kapita negara tersebut meningkat pesat",
+                    "Angka Koefisien Gini mendekati nilai nol"
+                ],
+                correctIndex: 0,
+                explanation: "Garis diagonal pada Kurva Lorenz melambangkan kemerataan sempurna (Gini = 0). Semakin jauh kurva melengkung dari garis diagonal, semakin timpang distribusi pendapatannya."
+            },
+            {
+                id: 407,
+                topicId: 4,
+                topicName: "Pendapatan Nasional",
+                question: "Hasil survei menunjukkan Koefisien Gini Negara Z sebesar 0,54. Berdasarkan kriteria ketimpangan distribusi pendapatan, kondisi Negara Z tergolong...",
+                options: [
+                    "Ketimpangan tinggi (karena nilai Koefisien Gini > 0,50)",
+                    "Ketimpangan rendah (karena nilai Koefisien Gini < 0,60)",
+                    "Ketimpangan sedang (berada di antara 0,30 – 0,55)",
+                    "Kemerataan sempurna"
+                ],
+                correctIndex: 0,
+                explanation: "Kriteria Koefisien Gini: < 0,30 = ketimpangan rendah; 0,30 – 0,50 = ketimpangan sedang; > 0,50 = ketimpangan tinggi. Nilai 0,54 termasuk ketimpangan tinggi."
+            },
+
+            // --- MODUL 5: KETENAGAKERJAAN & SISTEM UPAH (7 SOAL) ---
+            {
+                id: 501,
+                topicId: 5,
+                topicName: "Ketenagakerjaan & Upah",
+                question: "Penduduk berusia kerja (15–64 tahun) yang kegiatan utamanya bersekolah atau mengurus rumah tangga diklasifikasikan ke dalam kelompok...",
+                options: [
+                    "Bukan angkatan kerja",
+                    "Angkatan kerja",
+                    "Pengangguran terselubung",
+                    "Setengah menganggur"
+                ],
+                correctIndex: 0,
+                explanation: "Pelajar, mahasiswa, ibu rumah tangga penuh waktu, dan pensiunan termasuk dalam kelompok Bukan Angkatan Kerja karena tidak sedang bekerja maupun mencari kerja."
+            },
+            {
+                id: 502,
+                topicId: 5,
+                topicName: "Ketenagakerjaan & Upah",
+                question: "Akibat otomatisasi mesin dan digitalisasi sistem perbankan, banyak tenaga administrasi manual kehilangan pekerjaan karena tidak memiliki keterampilan teknologi digital. Jenis pengangguran ini disebut...",
+                options: [
+                    "Pengangguran struktural",
+                    "Pengangguran friksional",
+                    "Pengangguran musiman",
+                    "Pengangguran siklikal"
+                ],
+                correctIndex: 0,
+                explanation: "Pengangguran struktural disebabkan oleh perubahan struktur ekonomi atau teknologi sehingga keterampilan tenaga kerja tidak lagi sesuai dengan kebutuhan pasar kerja."
+            },
+            {
+                id: 503,
+                topicId: 5,
+                topicName: "Ketenagakerjaan & Upah",
+                question: "Raka mengundurkan diri dari perusahaan lama karena ingin mencari perusahaan baru yang menawarkan jenjang karier dan gaji lebih tinggi. Selama 3 minggu proses melamar kerja, Raka tergolong...",
+                options: [
+                    "Pengangguran friksional",
+                    "Pengangguran konjungtur",
+                    "Pengangguran musiman",
+                    "Pengangguran struktural"
+                ],
+                correctIndex: 0,
+                explanation: "Pengangguran friksional terjadi secara sementara akibat pergeseran/perpindahan pekerja yang mencari pekerjaan lebih baik atau karena keterlambatan informasi lowongan."
+            },
+            {
+                id: 504,
+                topicId: 5,
+                topicName: "Ketenagakerjaan & Upah",
+                question: "Kebijakan pemerintah mengadakan proyek padat karya (seperti pembangunan irigasi dan jalan desa) saat terjadi perlambatan ekonomi paling tepat untuk mengatasi...",
+                options: [
+                    "Pengangguran siklikal (konjungtur)",
+                    "Pengangguran friksional",
+                    "Pengangguran sukarela",
+                    "Tenaga kerja tidak terdidik"
+                ],
+                correctIndex: 0,
+                explanation: "Pengangguran siklikal timbul akibat lesunya perekonomian (resesi). Proyek padat karya menyerap tenaga kerja secara massal dan memulihkan daya beli masyarakat."
+            },
+            {
+                id: 505,
+                topicId: 5,
+                topicName: "Ketenagakerjaan & Upah",
+                question: "Di sebuah lahan pertanian seluas 1 hektar yang sebenarnya cukup dikerjakan oleh 4 orang petani, ternyata dikerjakan oleh 7 orang anggota keluarga sehingga produktivitas per orang menjadi rendah. Kondisi 3 orang kelebihan pekerja tersebut disebut...",
+                options: [
+                    "Pengangguran terselubung (disguised unemployment)",
+                    "Pengangguran terbuka",
+                    "Pengangguran musiman",
+                    "Pengangguran teknologi"
+                ],
+                correctIndex: 0,
+                explanation: "Pengangguran terselubung terjadi ketika jumlah tenaga kerja yang dipekerjakan melebihi kebutuhan optimal sehingga penambahan pekerja tidak menambah output secara signifikan."
+            },
+            {
+                id: 506,
+                topicId: 5,
+                topicName: "Ketenagakerjaan & Upah",
+                question: "Sistem pemberian upah di mana besarnya imbalan ditentukan berdasarkan kesepakatan penyelesaian satu paket pekerjaan secara menyeluruh (misalnya proyek renovasi gedung) disebut...",
+                options: [
+                    "Upah borongan",
+                    "Upah menurut waktu",
+                    "Upah satuan hasil",
+                    "Upah komisi"
+                ],
+                correctIndex: 0,
+                explanation: "Upah borongan dibayarkan berdasarkan penyelesaian suatu pekerjaan tertentu secara keseluruhan sejak awal hingga selesai."
+            },
+            {
+                id: 507,
+                topicId: 5,
+                topicName: "Ketenagakerjaan & Upah",
+                question: "Tujuan utama pemerintah menetapkan Upah Minimum Provinsi (UMP) dan Upah Minimum Kabupaten/Kota (UMK) setiap tahun adalah...",
+                options: [
+                    "Melindungi pekerja agar memperoleh penghasilan yang layak untuk memenuhi kebutuhan hidup minimum",
+                    "Menyamakan gaji seluruh manajer perusahaan di seluruh wilayah Indonesia",
+                    "Membatasi perusahaan swasta agar tidak merekrut karyawan baru",
+                    "Mengurangi penerimaan pajak penghasilan dari sektor industri"
+                ],
+                correctIndex: 0,
+                explanation: "Upah minimum berfungsi sebagai jaring pengaman (safety net) agar pekerja tidak dibayar terlalu rendah dan tetap mampu memenuhi standar kebutuhan hidup layak."
+            }
+        ];
+
+        /* =====================================================================
+           4. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+           ===================================================================== */
+        const STORAGE_KEY = 'ruang_belajar_ekonomi_v1';
+
+        let appState = {
+            completedModules: [], // array of module ids [1, 2, ...]
+            quizHistory: [],      // array of { date, mode, score, correct, total, time }
+            wrongQuestionIds: []  // array of question ids that user got wrong and hasn't mastered yet
+        };
+
+        // Active UI & Quiz Runtime State
+        let currentView = 'dashboard';
+        let activeModuleId = 1;
+        let selectedQuizCount = 10;
+
+        // Quiz Session State
+        let quizSession = {
+            isActive: false,
+            mode: 'regular', // 'regular' or 'wrong_retry'
+            questions: [],   // array of cloned questions with shuffled options
+            currentIndex: 0,
+            userAnswers: {}, // map: questionIndex -> chosenOptionIndex
+            secondsElapsed: 0,
+            timerInterval: null,
+            lastResultData: null
+        };
+
+        // Load state from localStorage
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    appState = {
+                        completedModules: Array.isArray(parsed.completedModules) ? parsed.completedModules : [],
+                        quizHistory: Array.isArray(parsed.quizHistory) ? parsed.quizHistory : [],
+                        wrongQuestionIds: Array.isArray(parsed.wrongQuestionIds) ? parsed.wrongQuestionIds : []
+                    };
+                }
+            } catch (e) {
+                console.error("Gagal membaca localStorage:", e);
+            }
+        }
+
+        // Save state to localStorage
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.error("Gagal menyimpan ke localStorage:", e);
+            }
+            updateGlobalProgressUI();
+        }
+
+        /* =====================================================================
+           5. NAVIGATION & UI HELPERS
+           ===================================================================== */
+        function navigateTo(viewName) {
+            // If quiz is active and user tries to leave evaluasi, confirm first
+            if (quizSession.isActive && viewName !== 'evaluasi') {
+                showModal(
+                    "Keluar dari Sesi Kuis?",
+                    "Sesi evaluasi sedang berlangsung. Jika kamu berpindah halaman sekarang, progres pengerjaan kuis ini tidak akan tersimpan.",
+                    "Ya, Keluar",
+                    () => {
+                        stopQuizTimer();
+                        quizSession.isActive = false;
+                        resetToQuizSetup();
+                        switchView(viewName);
+                    }
+                );
+                return;
+            }
+            switchView(viewName);
+        }
+
+        function switchView(viewName) {
+            currentView = viewName;
+
+            // Hide all sections
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`view-${viewName}`);
+            if (target) target.classList.remove('hidden');
+
+            // Update Desktop Nav styling
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-brand-700', 'shadow-xs');
+                btn.classList.add('text-slate-600', 'hover:text-slate-900');
+            });
+            const activeDeskBtn = document.getElementById(`nav-desk-${viewName}`);
+            if (activeDeskBtn) {
+                activeDeskBtn.classList.add('bg-white', 'text-brand-700', 'shadow-xs');
+                activeDeskBtn.classList.remove('text-slate-600', 'hover:text-slate-900');
+            }
+
+            // Update Mobile Nav styling
+            document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+                btn.classList.remove('text-brand-600');
+                btn.classList.add('text-slate-500');
+            });
+            const activeMobBtn = document.getElementById(`nav-mob-${viewName}`);
+            if (activeMobBtn) {
+                activeMobBtn.classList.add('text-brand-600');
+                activeMobBtn.classList.remove('text-slate-500');
+            }
+
+            // Render specific view data
+            if (viewName === 'dashboard') renderDashboard();
+            if (viewName === 'materi') renderMateriView();
+            if (viewName === 'contoh') renderContohSoal();
+            if (viewName === 'evaluasi' && !quizSession.isActive && document.getElementById('quiz-result-panel').classList.contains('hidden')) {
+                updateRetryWrongBanner();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateGlobalProgressUI() {
+            const totalModules = MODULES_DATA.length;
+            const doneCount = appState.completedModules.length;
+            const pct = Math.round((doneCount / totalModules) * 100);
+            document.getElementById('header-progress-text').textContent = `${pct}%`;
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast-box');
+            const icon = document.getElementById('toast-icon');
+            const text = document.getElementById('toast-text');
+
+            text.textContent = message;
+            if (type === 'success') {
+                icon.className = 'fa-solid fa-circle-check text-emerald-400';
+            } else {
+                icon.className = 'fa-solid fa-circle-info text-amber-400';
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2800);
+        }
+
+        // Custom Modal System
+        let modalConfirmCallback = null;
+        function showModal(title, message, confirmText, onConfirm, isDanger = false) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            const btnConfirm = document.getElementById('modal-btn-confirm');
+            btnConfirm.textContent = confirmText;
+
+            if (isDanger) {
+                btnConfirm.className = 'px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm transition';
+                document.getElementById('modal-icon-box').className = 'w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg shrink-0';
+            } else {
+                btnConfirm.className = 'px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition';
+                document.getElementById('modal-icon-box').className = 'w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg shrink-0';
+            }
+
+            modalConfirmCallback = onConfirm;
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+            modalConfirmCallback = null;
+        }
+
+        document.getElementById('modal-btn-confirm').addEventListener('click', () => {
+            if (typeof modalConfirmCallback === 'function') {
+                modalConfirmCallback();
+            }
+            closeModal();
+        });
+
+        /* =====================================================================
+           6. RENDER DASHBOARD
+           ===================================================================== */
+        function renderDashboard() {
+            updateGlobalProgressUI();
+
+            // Stats
+            document.getElementById('stat-modul-done').textContent = appState.completedModules.length;
+            document.getElementById('stat-quiz-count').textContent = appState.quizHistory.length;
+            document.getElementById('stat-wrong-bank').textContent = appState.wrongQuestionIds.length;
+
+            if (appState.quizHistory.length > 0) {
+                const maxScore = Math.max(...appState.quizHistory.map(h => h.score));
+                document.getElementById('stat-high-score').textContent = maxScore;
+            } else {
+                document.getElementById('stat-high-score').textContent = '-';
+            }
+
+            // Module List
+            const modContainer = document.getElementById('dashboard-module-list');
+            modContainer.innerHTML = MODULES_DATA.map(mod => {
+                const isDone = appState.completedModules.includes(mod.id);
+                return `
+                    <div onclick="openModuleDirectly(${mod.id})" class="group p-4 rounded-xl border ${isDone ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 bg-white hover:border-brand-300'} transition cursor-pointer flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-10 h-10 rounded-xl ${isDone ? 'bg-emerald-100 text-emerald-600' : 'bg-brand-50 text-brand-600 group-hover:bg-brand-600 group-hover:text-white'} flex items-center justify-center transition shrink-0">
+                                <i class="fa-solid ${mod.icon}"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-900 group-hover:text-brand-700 transition">${mod.title}</h4>
+                                <p class="text-xs text-slate-500 line-clamp-1">${mod.subtitle}</p>
+                            </div>
+                        </div>
+                        <div class="shrink-0">
+                            ${isDone 
+                                ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold"><i class="fa-solid fa-check"></i> Selesai</span>`
+                                : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold group-hover:bg-brand-100 group-hover:text-brand-700">Pelajari <i class="fa-solid fa-chevron-right text-[10px]"></i></span>`
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // History List
+            const histContainer = document.getElementById('dashboard-history-list');
+            if (appState.quizHistory.length === 0) {
+                histContainer.innerHTML = `
+                    <div class="text-center py-8 px-4 rounded-xl bg-slate-50 border border-dashed border-slate-200">
+                        <i class="fa-solid fa-clipboard-question text-2xl text-slate-300 mb-2"></i>
+                        <p class="text-xs text-slate-500">Belum ada riwayat evaluasi. Yuk kerjakan latihan soal pertamamu!</p>
+                    </div>
+                `;
+            } else {
+                const reversed = [...appState.quizHistory].reverse();
+                histContainer.innerHTML = reversed.map(item => {
+                    let badgeColor = item.score >= 80 ? 'bg-emerald-100 text-emerald-700' : (item.score >= 60 ? 'bg-amber-100 text-amber-700' : 'bg-rose-100 text-rose-700');
+                    return `
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs font-bold text-slate-800">${item.mode}</p>
+                                <p class="text-[11px] text-slate-500">${item.date} • Benar ${item.correct}/${item.total}</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg font-display font-extrabold text-sm ${badgeColor}">
+                                ${item.score}
+                            </span>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function openModuleDirectly(modId) {
+            activeModuleId = modId;
+            navigateTo('materi');
+        }
+
+        function openResetModal() {
+            showModal(
+                "Reset Semua Progres Belajar?",
+                "Seluruh catatan modul yang sudah dibaca, riwayat skor kuis, dan daftar soal salah akan dihapus permanen dari perangkat ini.",
+                "Hapus Progres",
+                () => {
+                    appState = { completedModules: [], quizHistory: [], wrongQuestionIds: [] };
+                    saveState();
+                    renderDashboard();
+                    showToast("Progres belajar berhasil direset.", "info");
+                },
+                true
+            );
+        }
+
+        /* =====================================================================
+           7. RENDER MODUL MATERI
+           ===================================================================== */
+        function renderMateriView() {
+            // Render Sidebar
+            const sidebar = document.getElementById('materi-sidebar-list');
+            sidebar.innerHTML = MODULES_DATA.map(mod => {
+                const isActive = mod.id === activeModuleId;
+                const isDone = appState.completedModules.includes(mod.id);
+                return `
+                    <button onclick="selectModule(${mod.id})" class="w-full text-left p-3 rounded-xl transition flex items-center justify-between gap-2 ${isActive ? 'bg-brand-600 text-white shadow-md shadow-brand-500/20' : 'hover:bg-slate-100 text-slate-700'}">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <i class="fa-solid ${mod.icon} ${isActive ? 'text-white' : 'text-brand-600'} w-5 text-center shrink-0"></i>
+                            <span class="text-xs sm:text-sm font-semibold truncate">${mod.shortTitle}</span>
+                        </div>
+                        ${isDone ? `<i class="fa-solid fa-circle-check ${isActive ? 'text-emerald-300' : 'text-emerald-500'} text-sm shrink-0"></i>` : ''}
+                    </button>
+                `;
+            }).join('');
+
+            // Render Content
+            const mod = MODULES_DATA.find(m => m.id === activeModuleId) || MODULES_DATA[0];
+            const isDone = appState.completedModules.includes(mod.id);
+            const container = document.getElementById('materi-content-container');
+
+            const prevMod = MODULES_DATA.find(m => m.id === mod.id - 1);
+            const nextMod = MODULES_DATA.find(m => m.id === mod.id + 1);
+
+            container.innerHTML = `
+                <div class="border-b border-slate-100 pb-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded-md bg-brand-50 text-brand-700 text-xs font-bold mb-2">${mod.shortTitle}</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">${mod.title}</h2>
+                        <p class="text-sm text-slate-500 mt-1">${mod.subtitle}</p>
+                    </div>
+                    <button onclick="toggleModuleComplete(${mod.id})" class="shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 ${isDone ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-brand-600 hover:bg-brand-700 text-white shadow-sm'}">
+                        <i class="fa-solid ${isDone ? 'fa-circle-check' : 'fa-check'}"></i>
+                        ${isDone ? 'Sudah Selesai Dipelajari' : 'Tandai Selesai Dipelajari'}
+                    </button>
+                </div>
+
+                ${mod.content}
+
+                <!-- Footer Navigasi Antar Bab -->
+                <div class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    ${prevMod 
+                        ? `<button onclick="selectModule(${prevMod.id})" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold flex items-center gap-2"><i class="fa-solid fa-arrow-left"></i> ${prevMod.shortTitle}</button>`
+                        : `<div></div>`
+                    }
+                    ${nextMod 
+                        ? `<button onclick="selectModule(${nextMod.id})" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold flex items-center gap-2">${nextMod.shortTitle} <i class="fa-solid fa-arrow-right"></i></button>`
+                        : `<button onclick="navigateTo('evaluasi')" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold flex items-center gap-2">Uji Pemahaman di Kuis <i class="fa-solid fa-bolt"></i></button>`
+                    }
+                </div>
+            `;
+        }
+
+        function selectModule(id) {
+            activeModuleId = id;
+            renderMateriView();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleModuleComplete(id) {
+            const idx = appState.completedModules.indexOf(id);
+            if (idx === -1) {
+                appState.completedModules.push(id);
+                showToast("Hebat! Modul ditandai selesai dipelajari.");
+            } else {
+                appState.completedModules.splice(idx, 1);
+                showToast("Status selesai dibatalkan.", "info");
+            }
+            saveState();
+            renderMateriView();
+        }
+
+        /* =====================================================================
+           8. RENDER CONTOH SOAL & PEMBAHASAN BERTAHAP
+           ===================================================================== */
+        function renderContohSoal() {
+            const filterVal = document.getElementById('filter-contoh-topik').value;
+            const filtered = filterVal === 'all' 
+                ? CONTOH_SOAL_DATA 
+                : CONTOH_SOAL_DATA.filter(item => item.topicId === parseInt(filterVal));
+
+            const container = document.getElementById('contoh-soal-list');
+            container.innerHTML = filtered.map((item, idx) => `
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-lg bg-brand-600 text-white font-display font-bold text-xs flex items-center justify-center">${idx + 1}</span>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-brand-50 text-brand-700">${item.topicName}</span>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 border border-amber-200">${item.difficulty}</span>
+                        </div>
+                    </div>
+
+                    <p class="text-sm sm:text-base font-semibold text-slate-800 leading-relaxed">
+                        ${item.question}
+                    </p>
+
+                    <div class="pt-1">
+                        <button onclick="toggleStepSolution(${item.id})" id="btn-toggle-step-${item.id}" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-brand-50 text-slate-700 hover:text-brand-700 font-bold text-xs sm:text-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-eye"></i> Lihat Pembahasan Bertahap
+                        </button>
+                    </div>
+
+                    <!-- Step by step container -->
+                    <div id="step-box-${item.id}" class="hidden pt-3 border-t border-slate-100 space-y-3 fade-in">
+                        ${item.steps.map((st, sIdx) => `
+                            <div class="p-3.5 rounded-xl ${sIdx === item.steps.length - 1 ? 'bg-emerald-50 border border-emerald-200' : 'bg-slate-50 border border-slate-200'}">
+                                <p class="text-xs font-extrabold uppercase tracking-wide ${sIdx === item.steps.length - 1 ? 'text-emerald-700' : 'text-brand-700'} mb-1">
+                                    ${st.label}
+                                </p>
+                                <pre class="font-sans text-xs sm:text-sm text-slate-800 whitespace-pre-wrap leading-relaxed">${st.content}</pre>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleStepSolution(id) {
+            const box = document.getElementById(`step-box-${id}`);
+            const btn = document.getElementById(`btn-toggle-step-${id}`);
+            if (box.classList.contains('hidden')) {
+                box.classList.remove('hidden');
+                btn.innerHTML = `<i class="fa-solid fa-eye-slash"></i> Sembunyikan Pembahasan`;
+                btn.classList.add('bg-brand-50', 'text-brand-700');
+            } else {
+                box.classList.add('hidden');
+                btn.innerHTML = `<i class="fa-solid fa-eye"></i> Lihat Pembahasan Bertahap`;
+                btn.classList.remove('bg-brand-50', 'text-brand-700');
+            }
+        }
+
+        /* =====================================================================
+           9. ENGINE SIMULASI EVALUASI & PENGACAKAN (RANDOMIZER)
+           ===================================================================== */
+        function selectQuizCount(count) {
+            selectedQuizCount = count;
+            document.querySelectorAll('.quiz-count-btn').forEach(btn => {
+                btn.classList.remove('border-brand-600', 'bg-brand-50', 'text-brand-900');
+                btn.classList.add('border-slate-200', 'bg-white', 'text-slate-700');
+            });
+            const activeBtn = document.getElementById(`btn-count-${count}`);
+            activeBtn.classList.remove('border-slate-200', 'bg-white', 'text-slate-700');
+            activeBtn.classList.add('border-brand-600', 'bg-brand-50', 'text-brand-900');
+        }
+
+        function updateRetryWrongBanner() {
+            const banner = document.getElementById('retry-wrong-banner');
+            const countSpan = document.getElementById('retry-wrong-count');
+            if (appState.wrongQuestionIds.length > 0) {
+                banner.classList.remove('hidden');
+                countSpan.textContent = appState.wrongQuestionIds.length;
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
+
+        // Fisher-Yates Shuffle Algorithm
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Prepare question object with shuffled options while tracking the correct answer index
+        function prepareShuffledQuestion(rawQuestion) {
+            const indexedOptions = rawQuestion.options.map((optText, idx) => ({
+                text: optText,
+                isCorrect: idx === rawQuestion.correctIndex
+            }));
+            const shuffledOptions = shuffleArray(indexedOptions);
+            const newCorrectIndex = shuffledOptions.findIndex(o => o.isCorrect);
+
+            return {
+                id: rawQuestion.id,
+                topicId: rawQuestion.topicId,
+                topicName: rawQuestion.topicName,
+                question: rawQuestion.question,
+                options: shuffledOptions.map(o => o.text),
+                correctIndex: newCorrectIndex,
+                explanation: rawQuestion.explanation
+            };
+        }
+
+        function startQuiz() {
+            const topicVal = document.getElementById('quiz-topic-select').value;
+            let pool = topicVal === 'all' 
+                ? [...QUESTION_BANK] 
+                : QUESTION_BANK.filter(q => q.topicId === parseInt(topicVal));
+
+            // Shuffle pool and slice according to selectedQuizCount
+            const shuffledPool = shuffleArray(pool);
+            const finalRawQuestions = shuffledPool.slice(0, Math.min(selectedQuizCount, shuffledPool.length));
+
+            const modeLabel = topicVal === 'all' 
+                ? `Evaluasi Umum (${finalRawQuestions.length} Soal)` 
+                : `Latihan Modul ${topicVal} (${finalRawQuestions.length} Soal)`;
+
+            initQuizSession(finalRawQuestions, 'regular', modeLabel);
+        }
+
+        function startWrongQuestionsQuiz() {
+            const wrongRaw = QUESTION_BANK.filter(q => appState.wrongQuestionIds.includes(q.id));
+            if (wrongRaw.length === 0) return;
+
+            const shuffledPool = shuffleArray(wrongRaw);
+            initQuizSession(shuffledPool, 'wrong_retry', `Ulangi Soal Salah (${shuffledPool.length} Soal)`);
+        }
+
+        function initQuizSession(rawQuestionsList, mode, modeLabel) {
+            quizSession = {
+                isActive: true,
+                mode: mode,
+                modeLabel: modeLabel,
+                questions: rawQuestionsList.map(q => prepareShuffledQuestion(q)),
+                currentIndex: 0,
+                userAnswers: {},
+                secondsElapsed: 0,
+                timerInterval: null,
+                lastResultData: null
+            };
+
+            // Switch Panels
+            document.getElementById('quiz-setup-panel').classList.add('hidden');
+            document.getElementById('quiz-result-panel').classList.add('hidden');
+            document.getElementById('quiz-active-panel').classList.remove('hidden');
+
+            document.getElementById('quiz-mode-badge').textContent = modeLabel;
+            document.getElementById('quiz-total-num').textContent = quizSession.questions.length;
+
+            startQuizTimer();
+            renderActiveQuestion();
+            renderQuestionNavGrid();
+        }
+
+        function startQuizTimer() {
+            stopQuizTimer();
+            document.getElementById('quiz-timer').textContent = "00:00";
+            quizSession.timerInterval = setInterval(() => {
+                quizSession.secondsElapsed++;
+                document.getElementById('quiz-timer').textContent = formatTime(quizSession.secondsElapsed);
+            }, 1000);
+        }
+
+        function stopQuizTimer() {
+            if (quizSession.timerInterval) {
+                clearInterval(quizSession.timerInterval);
+                quizSession.timerInterval = null;
+            }
+        }
+
+        function formatTime(totalSeconds) {
+            const mins = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+            const secs = (totalSeconds % 60).toString().padStart(2, '0');
+            return `${mins}:${secs}`;
+        }
+
+        function renderActiveQuestion() {
+            const idx = quizSession.currentIndex;
+            const q = quizSession.questions[idx];
+            const total = quizSession.questions.length;
+            const chosenOpt = quizSession.userAnswers[idx];
+
+            document.getElementById('quiz-current-num').textContent = idx + 1;
+            document.getElementById('question-topic-tag').textContent = q.topicName;
+            document.getElementById('question-text').textContent = q.question;
+
+            const statusTag = document.getElementById('question-status-tag');
+            if (chosenOpt !== undefined) {
+                statusTag.textContent = "Sudah dijawab";
+                statusTag.className = "text-xs font-bold text-emerald-600";
+            } else {
+                statusTag.textContent = "Belum dijawab";
+                statusTag.className = "text-xs font-medium text-slate-400";
+            }
+
+            // Progress bar based on answered count
+            const answeredCount = Object.keys(quizSession.userAnswers).length;
+            const pct = Math.round((answeredCount / total) * 100);
+            document.getElementById('quiz-progress-bar').style.width = `${Math.max(5, pct)}%`;
+
+            // Render Options A, B, C, D
+            const letters = ['A', 'B', 'C', 'D'];
+            const optContainer = document.getElementById('options-container');
+            optContainer.innerHTML = q.options.map((optText, optIdx) => {
+                const isSelected = chosenOpt === optIdx;
+                return `
+                    <button type="button" onclick="selectAnswer(${optIdx})" class="w-full text-left p-4 rounded-2xl border-2 transition flex items-start gap-3.5 ${isSelected ? 'border-brand-600 bg-brand-50/80 shadow-xs' : 'border-slate-200 hover:border-brand-300 bg-white'}">
+                        <span class="w-8 h-8 rounded-xl font-display font-bold text-sm flex items-center justify-center shrink-0 transition ${isSelected ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-700'}">
+                            ${letters[optIdx]}
+                        </span>
+                        <span class="text-sm sm:text-base ${isSelected ? 'font-semibold text-brand-950' : 'text-slate-700'} pt-1 leading-snug">
+                            ${optText}
+                        </span>
+                    </button>
+                `;
+            }).join('');
+
+            // Prev / Next buttons
+            document.getElementById('btn-prev-q').disabled = idx === 0;
+            const nextBtn = document.getElementById('btn-next-q');
+            if (idx === total - 1) {
+                nextBtn.innerHTML = `Selesai & Nilai <i class="fa-solid fa-check"></i>`;
+                nextBtn.className = "px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition flex items-center gap-2";
+                nextBtn.onclick = confirmFinishQuiz;
+            } else {
+                nextBtn.innerHTML = `Selanjutnya <i class="fa-solid fa-arrow-right"></i>`;
+                nextBtn.className = "px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition flex items-center gap-2";
+                nextBtn.onclick = nextQuestion;
+            }
+
+            renderQuestionNavGrid();
+        }
+
+        function selectAnswer(optIdx) {
+            quizSession.userAnswers[quizSession.currentIndex] = optIdx;
+            renderActiveQuestion();
+        }
+
+        function prevQuestion() {
+            if (quizSession.currentIndex > 0) {
+                quizSession.currentIndex--;
+                renderActiveQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (quizSession.currentIndex < quizSession.questions.length - 1) {
+                quizSession.currentIndex++;
+                renderActiveQuestion();
+            }
+        }
+
+        function jumpToQuestion(idx) {
+            quizSession.currentIndex = idx;
+            renderActiveQuestion();
+        }
+
+        function renderQuestionNavGrid() {
+            const grid = document.getElementById('question-nav-grid');
+            grid.innerHTML = quizSession.questions.map((_, idx) => {
+                const isCurrent = idx === quizSession.currentIndex;
+                const isAnswered = quizSession.userAnswers[idx] !== undefined;
+
+                let cls = "bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200";
+                if (isAnswered) cls = "bg-brand-600 text-white border border-brand-600";
+                if (isCurrent) cls += " ring-2 ring-offset-1 ring-amber-500 font-extrabold";
+
+                return `
+                    <button onclick="jumpToQuestion(${idx})" class="h-9 rounded-lg text-xs font-bold transition ${cls}">
+                        ${idx + 1}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function confirmFinishQuiz() {
+            const total = quizSession.questions.length;
+            const answered = Object.keys(quizSession.userAnswers).length;
+            const unanswered = total - answered;
+
+            const msg = unanswered > 0 
+                ? `Masih ada ${unanswered} soal yang belum kamu jawab. Apakah kamu yakin ingin mengumpulkan jawaban sekarang?`
+                : `Semua ${total} soal sudah terjawab. Kumpulkan jawaban sekarang untuk melihat nilai dan pembahasan?`;
+
+            showModal("Kumpulkan Jawaban Evaluasi?", msg, "Ya, Kumpulkan", finishAndGradeQuiz);
+        }
+
+        function finishAndGradeQuiz() {
+            stopQuizTimer();
+            quizSession.isActive = false;
+
+            const total = quizSession.questions.length;
+            let correctCount = 0;
+            const wrongQuestionsInThisSession = [];
+
+            const reviewItems = quizSession.questions.map((q, idx) => {
+                const userChoice = quizSession.userAnswers[idx];
+                const isCorrect = userChoice === q.correctIndex;
+
+                if (isCorrect) {
+                    correctCount++;
+                    // Remove from persistent wrongQuestionIds if user mastered it now
+                    appState.wrongQuestionIds = appState.wrongQuestionIds.filter(id => id !== q.id);
+                } else {
+                    wrongQuestionsInThisSession.push(q);
+                    // Add to persistent wrongQuestionIds if not already present
+                    if (!appState.wrongQuestionIds.includes(q.id)) {
+                        appState.wrongQuestionIds.push(q.id);
+                    }
+                }
+
+                return {
+                    number: idx + 1,
+                    questionObj: q,
+                    userChoice: userChoice,
+                    isCorrect: isCorrect
+                };
+            });
+
+            const wrongCount = total - correctCount;
+            const score = Math.round((correctCount / total) * 100);
+            const timeStr = formatTime(quizSession.secondsElapsed);
+
+            // Save History
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+            appState.quizHistory.push({
+                date: dateStr,
+                mode: quizSession.modeLabel,
+                score: score,
+                correct: correctCount,
+                total: total,
+                time: timeStr
+            });
+            saveState();
+
+            // Store result data for review filtering & retry wrong
+            quizSession.lastResultData = {
+                score,
+                correctCount,
+                wrongCount,
+                timeStr,
+                reviewItems,
+                wrongRawQuestions: wrongQuestionsInThisSession.map(wq => QUESTION_BANK.find(orig => orig.id === wq.id))
+            };
+
+            renderQuizResult();
+        }
+
+        function renderQuizResult() {
+            const data = quizSession.lastResultData;
+            document.getElementById('quiz-active-panel').classList.add('hidden');
+            document.getElementById('quiz-result-panel').classList.remove('hidden');
+
+            document.getElementById('result-score').textContent = data.score;
+            document.getElementById('result-correct').textContent = data.correctCount;
+            document.getElementById('result-wrong').textContent = data.wrongCount;
+            document.getElementById('result-time').textContent = data.timeStr;
+
+            // Predicate Badge
+            const badge = document.getElementById('result-badge');
+            if (data.score >= 85) {
+                badge.textContent = "Luar Biasa! Sangat Menguasai Materi";
+                badge.className = "inline-block px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-700";
+            } else if (data.score >= 70) {
+                badge.textContent = "Bagus! Terus Tingkatkan Ketelitian";
+                badge.className = "inline-block px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-brand-100 text-brand-700";
+            } else {
+                badge.textContent = "Tetap Semangat! Pelajari Pembahasan di Bawah";
+                badge.className = "inline-block px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800";
+            }
+
+            // Retry Wrong Button in Result Screen
+            const retryBtn = document.getElementById('btn-retry-session-wrong');
+            if (data.wrongCount > 0) {
+                retryBtn.classList.remove('hidden');
+                document.getElementById('session-wrong-count').textContent = data.wrongCount;
+            } else {
+                retryBtn.classList.add('hidden');
+            }
+
+            filterResultReview('all');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function filterResultReview(filterType) {
+            const btnAll = document.getElementById('rev-filter-all');
+            const btnWrong = document.getElementById('rev-filter-wrong');
+
+            if (filterType === 'all') {
+                btnAll.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white";
+                btnWrong.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200";
+            } else {
+                btnWrong.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white";
+                btnAll.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200";
+            }
+
+            const items = filterType === 'all' 
+                ? quizSession.lastResultData.reviewItems 
+                : quizSession.lastResultData.reviewItems.filter(i => !i.isCorrect);
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const container = document.getElementById('result-review-list');
+
+            if (items.length === 0) {
+                container.innerHTML = `<p class="text-sm text-emerald-700 font-semibold text-center py-6 bg-emerald-50 rounded-xl">Hebat! Tidak ada jawaban yang salah pada sesi ini.</p>`;
+                return;
+            }
+
+            container.innerHTML = items.map(item => {
+                const q = item.questionObj;
+                const userAnsText = item.userChoice !== undefined 
+                    ? `${letters[item.userChoice]}. ${q.options[item.userChoice]}` 
+                    : "Tidak dijawab";
+                const correctAnsText = `${letters[q.correctIndex]}. ${q.options[q.correctIndex]}`;
+
+                return `
+                    <div class="p-4 sm:p-5 rounded-2xl border ${item.isCorrect ? 'border-emerald-200 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30'} space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md font-bold text-xs ${item.isCorrect ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+                                    Soal #${item.number}
+                                </span>
+                                <span class="text-xs font-semibold text-slate-500">${q.topicName}</span>
+                            </div>
+                            <span class="text-xs font-extrabold ${item.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                                <i class="fa-solid ${item.isCorrect ? 'fa-circle-check' : 'fa-circle-xmark'} mr-1"></i>
+                                ${item.isCorrect ? 'Benar' : 'Salah'}
+                            </span>
+                        </div>
+
+                        <p class="text-sm sm:text-base font-semibold text-slate-900">${q.question}</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+                            <div class="p-3 rounded-xl ${item.isCorrect ? 'bg-emerald-100/70 text-emerald-950' : 'bg-rose-100/70 text-rose-950'}">
+                                <span class="block text-[11px] font-bold uppercase opacity-75">Jawaban Kamu:</span>
+                                <span class="font-semibold">${userAnsText}</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-emerald-100/70 text-emerald-950">
+                                <span class="block text-[11px] font-bold uppercase opacity-75">Kunci Jawaban Benar:</span>
+                                <span class="font-semibold">${correctAnsText}</span>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            <strong class="text-brand-700"><i class="fa-solid fa-lightbulb mr-1"></i> Pembahasan:</strong> ${q.explanation}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function retryCurrentSessionWrong() {
+            const wrongList = quizSession.lastResultData.wrongRawQuestions;
+            if (!wrongList || wrongList.length === 0) return;
+
+            const shuffled = shuffleArray(wrongList);
+            initQuizSession(shuffled, 'wrong_retry', `Ulangi Soal Salah (${shuffled.length} Soal)`);
+        }
+
+        function resetToQuizSetup() {
+            document.getElementById('quiz-active-panel').classList.add('hidden');
+            document.getElementById('quiz-result-panel').classList.add('hidden');
+            document.getElementById('quiz-setup-panel').classList.remove('hidden');
+            updateRetryWrongBanner();
+        }
+
+        /* =====================================================================
+           10. INITIALIZATION ON PAGE LOAD
+           ===================================================================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            switchView('dashboard');
+        });
+    </script>
+</body>
+</html>
